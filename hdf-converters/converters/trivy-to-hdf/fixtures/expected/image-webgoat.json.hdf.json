@@ -1,0 +1,908 @@
+{
+  "baselines": [
+    {
+      "requirements": [
+        {
+          "affectedPackages": [
+            {
+              "ecosystem": "deb",
+              "fixedInVersion": "3.45.1-1ubuntu2.4",
+              "name": "libsqlite3-0",
+              "purl": "pkg:deb/ubuntu/libsqlite3-0@3.45.1-1ubuntu2.1?arch=amd64\u0026distro=ubuntu-24.04",
+              "version": "3.45.1-1ubuntu2.1"
+            }
+          ],
+          "cvss": [
+            {
+              "baseScore": 7.2,
+              "baseSeverity": "high",
+              "baseVector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:L/VI:H/VA:L/SC:L/SI:H/SA:L/S:N/AU:N/R:U/V:D/RE:L/U:Green",
+              "source": "bitnami",
+              "version": "4.0"
+            },
+            {
+              "baseScore": 9.8,
+              "baseSeverity": "critical",
+              "baseVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+              "source": "ghsa",
+              "version": "3.1"
+            },
+            {
+              "baseScore": 7.2,
+              "baseSeverity": "high",
+              "baseVector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:L/VI:H/VA:L/SC:L/SI:H/SA:L/S:N/AU:N/R:U/V:D/RE:L/U:Green",
+              "source": "ghsa",
+              "version": "4.0"
+            },
+            {
+              "baseScore": 7.7,
+              "baseSeverity": "high",
+              "baseVector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:H/A:L",
+              "source": "nvd",
+              "version": "3.1"
+            },
+            {
+              "baseScore": 7.7,
+              "baseSeverity": "high",
+              "baseVector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:H/A:L",
+              "source": "redhat",
+              "version": "3.1"
+            }
+          ],
+          "cwe": [
+            "CWE-197"
+          ],
+          "descriptions": [
+            {
+              "data": "There exists a vulnerability in SQLite versions before 3.50.2 where the number of aggregate terms could exceed the number of columns available. This could lead to a memory corruption issue. We recommend upgrading to version 3.50.2 or above.",
+              "label": "default"
+            },
+            {
+              "data": "Fixed in version 3.45.1-1ubuntu2.4.",
+              "label": "fix"
+            }
+          ],
+          "results": [
+            {
+              "codeDesc": "Package: libsqlite3-0@3.45.1-1ubuntu2.1 | Type: ubuntu | Fixed: 3.45.1-1ubuntu2.4",
+              "message": "Severity: MEDIUM",
+              "startTime": "2026-08-14T00:00:00Z",
+              "status": "failed"
+            }
+          ],
+          "id": "Trivy/CVE-2025-6965",
+          "impact": 0.5,
+          "tags": {
+            "cci": [
+              "CCI-001643",
+              "CCI-003173"
+            ],
+            "class": "os-pkgs",
+            "data_source": "Ubuntu CVE Tracker",
+            "nist": [
+              "SA-11",
+              "RA-5"
+            ],
+            "published_date": "2025-07-15T14:15:31.08Z",
+            "severity_source": "ubuntu",
+            "trivy_type": "ubuntu",
+            "vendor_severity": {
+              "alma": 3,
+              "amazon": 2,
+              "azure": 3,
+              "bitnami": 3,
+              "cbl-mariner": 3,
+              "ghsa": 3,
+              "nvd": 3,
+              "oracle-oval": 3,
+              "photon": 3,
+              "redhat": 3,
+              "rocky": 3,
+              "ubuntu": 2
+            }
+          },
+          "code": "{\n  \"VulnerabilityID\": \"CVE-2025-6965\",\n  \"PkgID\": \"libsqlite3-0@3.45.1-1ubuntu2.1\",\n  \"PkgName\": \"libsqlite3-0\",\n  \"PkgIdentifier\": {\n    \"PURL\": \"pkg:deb/ubuntu/libsqlite3-0@3.45.1-1ubuntu2.1?arch=amd64\u0026distro=ubuntu-24.04\",\n    \"UID\": \"dcfe6ae048203265\"\n  },\n  \"InstalledVersion\": \"3.45.1-1ubuntu2.1\",\n  \"FixedVersion\": \"3.45.1-1ubuntu2.4\",\n  \"Status\": \"fixed\",\n  \"Layer\": {\n    \"Digest\": \"sha256:d1504bee8985780f3a868793411f26933d71ee828bc50880d128017596324321\",\n    \"DiffID\": \"sha256:f5f96ab7ce3cc03a63186644d580976eb133315fd9c443cfa7c8603c4c615154\"\n  },\n  \"SeveritySource\": \"ubuntu\",\n  \"PrimaryURL\": \"https://avd.aquasec.com/nvd/cve-2025-6965\",\n  \"DataSource\": {\n    \"ID\": \"ubuntu\",\n    \"Name\": \"Ubuntu CVE Tracker\",\n    \"URL\": \"https://git.launchpad.net/ubuntu-cve-tracker\"\n  },\n  \"Fingerprint\": \"sha256:41ea5580b0a33d54e5551b76847a2f2bcc8228605db5cd25ae3f36c0904a9a3f\",\n  \"Title\": \"sqlite: Integer Truncation in SQLite\",\n  \"Description\": \"There exists a vulnerability in SQLite versions before 3.50.2 where the number of aggregate terms could exceed the number of columns available. This could lead to a memory corruption issue. We recommend upgrading to version 3.50.2 or above.\",\n  \"Severity\": \"MEDIUM\",\n  \"CweIDs\": [\n    \"CWE-197\"\n  ],\n  \"VendorSeverity\": {\n    \"alma\": 3,\n    \"amazon\": 2,\n    \"azure\": 3,\n    \"bitnami\": 3,\n    \"cbl-mariner\": 3,\n    \"ghsa\": 3,\n    \"nvd\": 3,\n    \"oracle-oval\": 3,\n    \"photon\": 3,\n    \"redhat\": 3,\n    \"rocky\": 3,\n    \"ubuntu\": 2\n  },\n  \"CVSS\": {\n    \"bitnami\": {\n      \"V40Vector\": \"CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:L/VI:H/VA:L/SC:L/SI:H/SA:L/S:N/AU:N/R:U/V:D/RE:L/U:Green\",\n      \"V40Score\": 7.2\n    },\n    \"ghsa\": {\n      \"V3Vector\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\",\n      \"V40Vector\": \"CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:L/VI:H/VA:L/SC:L/SI:H/SA:L/S:N/AU:N/R:U/V:D/RE:L/U:Green\",\n      \"V3Score\": 9.8,\n      \"V40Score\": 7.2\n    },\n    \"nvd\": {\n      \"V3Vector\": \"CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:H/A:L\",\n      \"V3Score\": 7.7\n    },\n    \"redhat\": {\n      \"V3Vector\": \"CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:H/A:L\",\n      \"V3Score\": 7.7\n    }\n  },\n  \"References\": [\n    \"http://seclists.org/fulldisclosure/2025/Sep/49\",\n    \"http://seclists.org/fulldisclosure/2025/Sep/53\",\n    \"http://seclists.org/fulldisclosure/2025/Sep/56\",\n    \"http://seclists.org/fulldisclosure/2025/Sep/57\"\n  ],\n  \"PublishedDate\": \"2025-07-15T14:15:31.08Z\",\n  \"LastModifiedDate\": \"2026-06-26T16:36:04.37Z\"\n}",
+          "refs": [
+            {
+              "url": "https://avd.aquasec.com/nvd/cve-2025-6965"
+            },
+            {
+              "url": "http://seclists.org/fulldisclosure/2025/Sep/49"
+            },
+            {
+              "url": "http://seclists.org/fulldisclosure/2025/Sep/53"
+            },
+            {
+              "url": "http://seclists.org/fulldisclosure/2025/Sep/56"
+            },
+            {
+              "url": "http://seclists.org/fulldisclosure/2025/Sep/57"
+            }
+          ],
+          "title": "Trivy found CVE-2025-6965 in libsqlite3-0@3.45.1-1ubuntu2.1",
+          "verificationMethod": "automated"
+        },
+        {
+          "affectedPackages": [
+            {
+              "ecosystem": "deb",
+              "fixedInVersion": "2.4.4-2ubuntu17.2",
+              "name": "dirmngr",
+              "purl": "pkg:deb/ubuntu/dirmngr@2.4.4-2ubuntu17?arch=amd64\u0026distro=ubuntu-24.04",
+              "version": "2.4.4-2ubuntu17"
+            }
+          ],
+          "cvss": [
+            {
+              "baseScore": 4.7,
+              "baseSeverity": "medium",
+              "baseVector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H",
+              "source": "julia",
+              "version": "3.1"
+            },
+            {
+              "baseScore": 4.7,
+              "baseSeverity": "medium",
+              "baseVector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H",
+              "source": "nvd",
+              "version": "3.1"
+            },
+            {
+              "baseScore": 2.7,
+              "baseSeverity": "low",
+              "baseVector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:C/C:N/I:N/A:L",
+              "source": "redhat",
+              "version": "3.1"
+            }
+          ],
+          "cwe": [
+            "CWE-754"
+          ],
+          "descriptions": [
+            {
+              "data": "In GnuPG before 2.5.5, if a user chooses to import a certificate with certain crafted subkey data that lacks a valid backsig or that has incorrect usage flags, the user loses the ability to verify signatures made from certain other signing keys, aka a \"verification DoS.\"",
+              "label": "default"
+            },
+            {
+              "data": "Fixed in version 2.4.4-2ubuntu17.2.",
+              "label": "fix"
+            }
+          ],
+          "results": [
+            {
+              "codeDesc": "Package: dirmngr@2.4.4-2ubuntu17 | Type: ubuntu | Fixed: 2.4.4-2ubuntu17.2",
+              "message": "Severity: MEDIUM",
+              "startTime": "2026-08-14T00:00:00Z",
+              "status": "failed"
+            }
+          ],
+          "id": "Trivy/CVE-2025-30258",
+          "impact": 0.5,
+          "tags": {
+            "cci": [
+              "CCI-001643",
+              "CCI-003173"
+            ],
+            "class": "os-pkgs",
+            "data_source": "Ubuntu CVE Tracker",
+            "nist": [
+              "SA-11",
+              "RA-5"
+            ],
+            "published_date": "2025-03-19T20:15:20.14Z",
+            "severity_source": "ubuntu",
+            "trivy_type": "ubuntu",
+            "vendor_severity": {
+              "amazon": 1,
+              "azure": 1,
+              "julia": 2,
+              "nvd": 2,
+              "redhat": 1,
+              "ubuntu": 2
+            }
+          },
+          "code": "{\n  \"VulnerabilityID\": \"CVE-2025-30258\",\n  \"PkgID\": \"dirmngr@2.4.4-2ubuntu17\",\n  \"PkgName\": \"dirmngr\",\n  \"PkgIdentifier\": {\n    \"PURL\": \"pkg:deb/ubuntu/dirmngr@2.4.4-2ubuntu17?arch=amd64\u0026distro=ubuntu-24.04\",\n    \"UID\": \"2f64c51133ee9c64\"\n  },\n  \"InstalledVersion\": \"2.4.4-2ubuntu17\",\n  \"FixedVersion\": \"2.4.4-2ubuntu17.2\",\n  \"Status\": \"fixed\",\n  \"Layer\": {\n    \"Digest\": \"sha256:d1504bee8985780f3a868793411f26933d71ee828bc50880d128017596324321\",\n    \"DiffID\": \"sha256:f5f96ab7ce3cc03a63186644d580976eb133315fd9c443cfa7c8603c4c615154\"\n  },\n  \"SeveritySource\": \"ubuntu\",\n  \"PrimaryURL\": \"https://avd.aquasec.com/nvd/cve-2025-30258\",\n  \"DataSource\": {\n    \"ID\": \"ubuntu\",\n    \"Name\": \"Ubuntu CVE Tracker\",\n    \"URL\": \"https://git.launchpad.net/ubuntu-cve-tracker\"\n  },\n  \"Fingerprint\": \"sha256:ed31f0afffedeb841b2e09009d812fae07cf73bbe4ee99e1caf53074c9ada732\",\n  \"Title\": \"gnupg: verification DoS due to a malicious subkey in the keyring\",\n  \"Description\": \"In GnuPG before 2.5.5, if a user chooses to import a certificate with certain crafted subkey data that lacks a valid backsig or that has incorrect usage flags, the user loses the ability to verify signatures made from certain other signing keys, aka a \\\"verification DoS.\\\"\",\n  \"Severity\": \"MEDIUM\",\n  \"CweIDs\": [\n    \"CWE-754\"\n  ],\n  \"VendorSeverity\": {\n    \"amazon\": 1,\n    \"azure\": 1,\n    \"julia\": 2,\n    \"nvd\": 2,\n    \"redhat\": 1,\n    \"ubuntu\": 2\n  },\n  \"CVSS\": {\n    \"julia\": {\n      \"V3Vector\": \"CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H\",\n      \"V3Score\": 4.7\n    },\n    \"nvd\": {\n      \"V3Vector\": \"CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H\",\n      \"V3Score\": 4.7\n    },\n    \"redhat\": {\n      \"V3Vector\": \"CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:C/C:N/I:N/A:L\",\n      \"V3Score\": 2.7\n    }\n  },\n  \"References\": [\n    \"https://access.redhat.com/security/cve/CVE-2025-30258\",\n    \"https://dev.gnupg.org/T7527\",\n    \"https://dev.gnupg.org/rG48978ccb4e20866472ef18436a32744350a65158\",\n    \"https://lists.gnupg.org/pipermail/gnupg-announce/2025q1/000491.html\"\n  ],\n  \"PublishedDate\": \"2025-03-19T20:15:20.14Z\",\n  \"LastModifiedDate\": \"2026-06-17T09:08:24.79Z\"\n}",
+          "refs": [
+            {
+              "url": "https://avd.aquasec.com/nvd/cve-2025-30258"
+            },
+            {
+              "url": "https://access.redhat.com/security/cve/CVE-2025-30258"
+            },
+            {
+              "url": "https://dev.gnupg.org/T7527"
+            },
+            {
+              "url": "https://dev.gnupg.org/rG48978ccb4e20866472ef18436a32744350a65158"
+            },
+            {
+              "url": "https://lists.gnupg.org/pipermail/gnupg-announce/2025q1/000491.html"
+            }
+          ],
+          "title": "Trivy found CVE-2025-30258 in dirmngr@2.4.4-2ubuntu17",
+          "verificationMethod": "automated"
+        },
+        {
+          "affectedPackages": [
+            {
+              "ecosystem": "deb",
+              "fixedInVersion": "2.4.4-2ubuntu17.2",
+              "name": "gnupg",
+              "purl": "pkg:deb/ubuntu/gnupg@2.4.4-2ubuntu17?arch=all\u0026distro=ubuntu-24.04",
+              "version": "2.4.4-2ubuntu17"
+            }
+          ],
+          "cvss": [
+            {
+              "baseScore": 4.7,
+              "baseSeverity": "medium",
+              "baseVector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H",
+              "source": "julia",
+              "version": "3.1"
+            },
+            {
+              "baseScore": 4.7,
+              "baseSeverity": "medium",
+              "baseVector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H",
+              "source": "nvd",
+              "version": "3.1"
+            },
+            {
+              "baseScore": 2.7,
+              "baseSeverity": "low",
+              "baseVector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:C/C:N/I:N/A:L",
+              "source": "redhat",
+              "version": "3.1"
+            }
+          ],
+          "cwe": [
+            "CWE-754"
+          ],
+          "descriptions": [
+            {
+              "data": "In GnuPG before 2.5.5, if a user chooses to import a certificate with certain crafted subkey data that lacks a valid backsig or that has incorrect usage flags, the user loses the ability to verify signatures made from certain other signing keys, aka a \"verification DoS.\"",
+              "label": "default"
+            },
+            {
+              "data": "Fixed in version 2.4.4-2ubuntu17.2.",
+              "label": "fix"
+            }
+          ],
+          "results": [
+            {
+              "codeDesc": "Package: gnupg@2.4.4-2ubuntu17 | Type: ubuntu | Fixed: 2.4.4-2ubuntu17.2",
+              "message": "Severity: MEDIUM",
+              "startTime": "2026-08-14T00:00:00Z",
+              "status": "failed"
+            }
+          ],
+          "id": "Trivy/CVE-2025-30258",
+          "impact": 0.5,
+          "tags": {
+            "cci": [
+              "CCI-001643",
+              "CCI-003173"
+            ],
+            "class": "os-pkgs",
+            "data_source": "Ubuntu CVE Tracker",
+            "nist": [
+              "SA-11",
+              "RA-5"
+            ],
+            "published_date": "2025-03-19T20:15:20.14Z",
+            "severity_source": "ubuntu",
+            "trivy_type": "ubuntu",
+            "vendor_severity": {
+              "amazon": 1,
+              "azure": 1,
+              "julia": 2,
+              "nvd": 2,
+              "redhat": 1,
+              "ubuntu": 2
+            }
+          },
+          "code": "{\n  \"VulnerabilityID\": \"CVE-2025-30258\",\n  \"PkgID\": \"gnupg@2.4.4-2ubuntu17\",\n  \"PkgName\": \"gnupg\",\n  \"PkgIdentifier\": {\n    \"PURL\": \"pkg:deb/ubuntu/gnupg@2.4.4-2ubuntu17?arch=all\u0026distro=ubuntu-24.04\",\n    \"UID\": \"6e228b8f78fbb8c2\"\n  },\n  \"InstalledVersion\": \"2.4.4-2ubuntu17\",\n  \"FixedVersion\": \"2.4.4-2ubuntu17.2\",\n  \"Status\": \"fixed\",\n  \"Layer\": {\n    \"Digest\": \"sha256:d1504bee8985780f3a868793411f26933d71ee828bc50880d128017596324321\",\n    \"DiffID\": \"sha256:f5f96ab7ce3cc03a63186644d580976eb133315fd9c443cfa7c8603c4c615154\"\n  },\n  \"SeveritySource\": \"ubuntu\",\n  \"PrimaryURL\": \"https://avd.aquasec.com/nvd/cve-2025-30258\",\n  \"DataSource\": {\n    \"ID\": \"ubuntu\",\n    \"Name\": \"Ubuntu CVE Tracker\",\n    \"URL\": \"https://git.launchpad.net/ubuntu-cve-tracker\"\n  },\n  \"Fingerprint\": \"sha256:3bff04ddc7503e9ee0f3772dd4d5d2c4f7497f86e6a76aa6a9e91b6152b4a317\",\n  \"Title\": \"gnupg: verification DoS due to a malicious subkey in the keyring\",\n  \"Description\": \"In GnuPG before 2.5.5, if a user chooses to import a certificate with certain crafted subkey data that lacks a valid backsig or that has incorrect usage flags, the user loses the ability to verify signatures made from certain other signing keys, aka a \\\"verification DoS.\\\"\",\n  \"Severity\": \"MEDIUM\",\n  \"CweIDs\": [\n    \"CWE-754\"\n  ],\n  \"VendorSeverity\": {\n    \"amazon\": 1,\n    \"azure\": 1,\n    \"julia\": 2,\n    \"nvd\": 2,\n    \"redhat\": 1,\n    \"ubuntu\": 2\n  },\n  \"CVSS\": {\n    \"julia\": {\n      \"V3Vector\": \"CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H\",\n      \"V3Score\": 4.7\n    },\n    \"nvd\": {\n      \"V3Vector\": \"CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H\",\n      \"V3Score\": 4.7\n    },\n    \"redhat\": {\n      \"V3Vector\": \"CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:C/C:N/I:N/A:L\",\n      \"V3Score\": 2.7\n    }\n  },\n  \"References\": [\n    \"https://access.redhat.com/security/cve/CVE-2025-30258\",\n    \"https://dev.gnupg.org/T7527\",\n    \"https://dev.gnupg.org/rG48978ccb4e20866472ef18436a32744350a65158\",\n    \"https://lists.gnupg.org/pipermail/gnupg-announce/2025q1/000491.html\"\n  ],\n  \"PublishedDate\": \"2025-03-19T20:15:20.14Z\",\n  \"LastModifiedDate\": \"2026-06-17T09:08:24.79Z\"\n}",
+          "refs": [
+            {
+              "url": "https://avd.aquasec.com/nvd/cve-2025-30258"
+            },
+            {
+              "url": "https://access.redhat.com/security/cve/CVE-2025-30258"
+            },
+            {
+              "url": "https://dev.gnupg.org/T7527"
+            },
+            {
+              "url": "https://dev.gnupg.org/rG48978ccb4e20866472ef18436a32744350a65158"
+            },
+            {
+              "url": "https://lists.gnupg.org/pipermail/gnupg-announce/2025q1/000491.html"
+            }
+          ],
+          "title": "Trivy found CVE-2025-30258 in gnupg@2.4.4-2ubuntu17",
+          "verificationMethod": "automated"
+        },
+        {
+          "affectedPackages": [
+            {
+              "ecosystem": "maven",
+              "fixedInVersion": "1.4.14-java7",
+              "name": "com.thoughtworks.xstream:xstream",
+              "purl": "pkg:maven/com.thoughtworks.xstream/xstream@1.4.5",
+              "version": "1.4.5"
+            }
+          ],
+          "cvss": [
+            {
+              "baseScore": 8.8,
+              "baseSeverity": "high",
+              "baseVector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+              "source": "bitnami",
+              "version": "3.1"
+            },
+            {
+              "baseScore": 8.1,
+              "baseSeverity": "high",
+              "baseVector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:C/C:H/I:H/A:H",
+              "source": "ghsa",
+              "version": "3.1"
+            },
+            {
+              "baseScore": 9.3,
+              "baseSeverity": "high",
+              "baseVector": "AV:N/AC:M/Au:N/C:C/I:C/A:C",
+              "source": "nvd",
+              "version": "2.0"
+            },
+            {
+              "baseScore": 8.8,
+              "baseSeverity": "high",
+              "baseVector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+              "source": "nvd",
+              "version": "3.1"
+            },
+            {
+              "baseScore": 9,
+              "baseSeverity": "critical",
+              "baseVector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H",
+              "source": "redhat",
+              "version": "3.1"
+            }
+          ],
+          "cwe": [
+            "CWE-78"
+          ],
+          "descriptions": [
+            {
+              "data": "XStream before version 1.4.14 is vulnerable to Remote Code Execution.The vulnerability may allow a remote attacker to run arbitrary shell commands only by manipulating the processed input stream. Only users who rely on blocklists are affected. Anyone using XStream's Security Framework allowlist is not affected. The linked advisory provides code workarounds for users who cannot upgrade. The issue is fixed in version 1.4.14.",
+              "label": "default"
+            },
+            {
+              "data": "Fixed in version 1.4.14-java7.",
+              "label": "fix"
+            }
+          ],
+          "results": [
+            {
+              "codeDesc": "Package: com.thoughtworks.xstream:xstream@1.4.5 | Type: jar | Location: home/webgoat/webgoat.jar/BOOT-INF/lib/xstream-1.4.5.jar | Fixed: 1.4.14-java7",
+              "message": "Severity: HIGH",
+              "startTime": "2026-08-14T00:00:00Z",
+              "status": "failed"
+            }
+          ],
+          "sourceLocation": {
+            "ref": "home/webgoat/webgoat.jar/BOOT-INF/lib/xstream-1.4.5.jar"
+          },
+          "id": "Trivy/CVE-2020-26217",
+          "impact": 0.7,
+          "tags": {
+            "cci": [
+              "CCI-001643",
+              "CCI-003173"
+            ],
+            "class": "lang-pkgs",
+            "data_source": "GitHub Security Advisory Maven",
+            "nist": [
+              "SA-11",
+              "RA-5"
+            ],
+            "published_date": "2020-11-16T21:15:12.893Z",
+            "severity_source": "ghsa",
+            "trivy_type": "jar",
+            "vendor_severity": {
+              "amazon": 3,
+              "bitnami": 3,
+              "ghsa": 3,
+              "nvd": 3,
+              "oracle-oval": 3,
+              "redhat": 3,
+              "ubuntu": 2
+            }
+          },
+          "code": "{\n  \"VulnerabilityID\": \"CVE-2020-26217\",\n  \"VendorIDs\": [\n    \"GHSA-mw36-7c6c-q4q2\"\n  ],\n  \"PkgName\": \"com.thoughtworks.xstream:xstream\",\n  \"PkgPath\": \"home/webgoat/webgoat.jar/BOOT-INF/lib/xstream-1.4.5.jar\",\n  \"PkgIdentifier\": {\n    \"PURL\": \"pkg:maven/com.thoughtworks.xstream/xstream@1.4.5\",\n    \"UID\": \"91bcc58ed0ea547c\"\n  },\n  \"InstalledVersion\": \"1.4.5\",\n  \"FixedVersion\": \"1.4.14-java7\",\n  \"Status\": \"fixed\",\n  \"Layer\": {\n    \"Digest\": \"sha256:307ac9d4e99939465c7ae6235f951c371a4f2792c96f50fb6a65556fb3147350\",\n    \"DiffID\": \"sha256:1a892a854c70946b878b2ec0de7fc21dbbda4f059cedfe916b736e8bb17b7fe6\"\n  },\n  \"SeveritySource\": \"ghsa\",\n  \"PrimaryURL\": \"https://avd.aquasec.com/nvd/cve-2020-26217\",\n  \"DataSource\": {\n    \"ID\": \"ghsa\",\n    \"Name\": \"GitHub Security Advisory Maven\",\n    \"URL\": \"https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven\"\n  },\n  \"Fingerprint\": \"sha256:78ba5d2dcf6a62f60b288455a4d91058b72d56497efacbd8c3ecb2b06e826423\",\n  \"Title\": \"XStream: remote code execution due to insecure XML deserialization when relying on blocklists\",\n  \"Description\": \"XStream before version 1.4.14 is vulnerable to Remote Code Execution.The vulnerability may allow a remote attacker to run arbitrary shell commands only by manipulating the processed input stream. Only users who rely on blocklists are affected. Anyone using XStream's Security Framework allowlist is not affected. The linked advisory provides code workarounds for users who cannot upgrade. The issue is fixed in version 1.4.14.\",\n  \"Severity\": \"HIGH\",\n  \"CweIDs\": [\n    \"CWE-78\"\n  ],\n  \"VendorSeverity\": {\n    \"amazon\": 3,\n    \"bitnami\": 3,\n    \"ghsa\": 3,\n    \"nvd\": 3,\n    \"oracle-oval\": 3,\n    \"redhat\": 3,\n    \"ubuntu\": 2\n  },\n  \"CVSS\": {\n    \"bitnami\": {\n      \"V3Vector\": \"CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H\",\n      \"V3Score\": 8.8\n    },\n    \"ghsa\": {\n      \"V3Vector\": \"CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:C/C:H/I:H/A:H\",\n      \"V3Score\": 8.1\n    },\n    \"nvd\": {\n      \"V2Vector\": \"AV:N/AC:M/Au:N/C:C/I:C/A:C\",\n      \"V3Vector\": \"CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H\",\n      \"V2Score\": 9.3,\n      \"V3Score\": 8.8\n    },\n    \"redhat\": {\n      \"V3Vector\": \"CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H\",\n      \"V3Score\": 9\n    }\n  },\n  \"References\": [\n    \"https://access.redhat.com/security/cve/CVE-2020-26217\",\n    \"https://github.com/x-stream/xstream\",\n    \"https://github.com/x-stream/xstream/commit/0fec095d534126931c99fd38e9c6d41f5c685c1a\",\n    \"https://github.com/x-stream/xstream/security/advisories/GHSA-mw36-7c6c-q4q2\"\n  ],\n  \"PublishedDate\": \"2020-11-16T21:15:12.893Z\",\n  \"LastModifiedDate\": \"2026-06-17T03:07:50.633Z\"\n}",
+          "refs": [
+            {
+              "url": "https://avd.aquasec.com/nvd/cve-2020-26217"
+            },
+            {
+              "url": "https://access.redhat.com/security/cve/CVE-2020-26217"
+            },
+            {
+              "url": "https://github.com/x-stream/xstream"
+            },
+            {
+              "url": "https://github.com/x-stream/xstream/commit/0fec095d534126931c99fd38e9c6d41f5c685c1a"
+            },
+            {
+              "url": "https://github.com/x-stream/xstream/security/advisories/GHSA-mw36-7c6c-q4q2"
+            }
+          ],
+          "title": "Trivy found CVE-2020-26217 in com.thoughtworks.xstream:xstream@1.4.5",
+          "verificationMethod": "automated"
+        },
+        {
+          "affectedPackages": [
+            {
+              "ecosystem": "maven",
+              "fixedInVersion": "9.0.104, 10.1.40, 11.0.6",
+              "name": "org.apache.tomcat.embed:tomcat-embed-core",
+              "purl": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@10.1.36",
+              "version": "10.1.36"
+            }
+          ],
+          "cvss": [
+            {
+              "baseScore": 7.5,
+              "baseSeverity": "high",
+              "baseVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "source": "bitnami",
+              "version": "3.1"
+            },
+            {
+              "baseScore": 6.6,
+              "baseSeverity": "medium",
+              "baseVector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:U",
+              "source": "ghsa",
+              "version": "4.0"
+            },
+            {
+              "baseScore": 7.5,
+              "baseSeverity": "high",
+              "baseVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "source": "nvd",
+              "version": "3.1"
+            },
+            {
+              "baseScore": 7.5,
+              "baseSeverity": "high",
+              "baseVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+              "source": "redhat",
+              "version": "3.1"
+            }
+          ],
+          "cwe": [
+            "CWE-459"
+          ],
+          "descriptions": [
+            {
+              "data": "Improper Input Validation vulnerability in Apache Tomcat. Incorrect error handling for some invalid HTTP priority headers resulted in incomplete clean-up of the failed request which created a memory leak. A large number of such requests could trigger an OutOfMemoryException resulting in a denial of service.\n\nThis issue affects Apache Tomcat: from 9.0.76 through 9.0.102, from 10.1.10 through 10.1.39, from 11.0.0-M2 through 11.0.5.\nThe following versions were EOL at the time the CVE was created but are \nknown to be affected: 8.5.90 though 8.5.100.\n\n\nUsers are recommended to upgrade to version 9.0.104, 10.1.40 or 11.0.6 which fix the issue.",
+              "label": "default"
+            },
+            {
+              "data": "Fixed in version 9.0.104, 10.1.40, 11.0.6.",
+              "label": "fix"
+            }
+          ],
+          "results": [
+            {
+              "codeDesc": "Package: org.apache.tomcat.embed:tomcat-embed-core@10.1.36 | Type: jar | Location: home/webgoat/webgoat.jar/BOOT-INF/lib/tomcat-embed-core-10.1.36.jar | Fixed: 9.0.104, 10.1.40, 11.0.6",
+              "message": "Severity: MEDIUM",
+              "startTime": "2026-08-14T00:00:00Z",
+              "status": "failed"
+            }
+          ],
+          "sourceLocation": {
+            "ref": "home/webgoat/webgoat.jar/BOOT-INF/lib/tomcat-embed-core-10.1.36.jar"
+          },
+          "id": "Trivy/CVE-2025-31650",
+          "impact": 0.5,
+          "tags": {
+            "cci": [
+              "CCI-001643",
+              "CCI-003173"
+            ],
+            "class": "lang-pkgs",
+            "data_source": "GitHub Security Advisory Maven",
+            "nist": [
+              "SA-11",
+              "RA-5"
+            ],
+            "published_date": "2025-04-28T20:15:20.653Z",
+            "severity_source": "ghsa",
+            "trivy_type": "jar",
+            "vendor_severity": {
+              "alma": 3,
+              "amazon": 3,
+              "bitnami": 3,
+              "ghsa": 2,
+              "nvd": 3,
+              "oracle-oval": 3,
+              "photon": 3,
+              "redhat": 3,
+              "rocky": 3,
+              "ubuntu": 2
+            }
+          },
+          "code": "{\n  \"VulnerabilityID\": \"CVE-2025-31650\",\n  \"VendorIDs\": [\n    \"GHSA-3p2h-wqq4-wf4h\"\n  ],\n  \"PkgName\": \"org.apache.tomcat.embed:tomcat-embed-core\",\n  \"PkgPath\": \"home/webgoat/webgoat.jar/BOOT-INF/lib/tomcat-embed-core-10.1.36.jar\",\n  \"PkgIdentifier\": {\n    \"PURL\": \"pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@10.1.36\",\n    \"UID\": \"75496e6ac8f1a4d8\"\n  },\n  \"InstalledVersion\": \"10.1.36\",\n  \"FixedVersion\": \"9.0.104, 10.1.40, 11.0.6\",\n  \"Status\": \"fixed\",\n  \"Layer\": {\n    \"Digest\": \"sha256:307ac9d4e99939465c7ae6235f951c371a4f2792c96f50fb6a65556fb3147350\",\n    \"DiffID\": \"sha256:1a892a854c70946b878b2ec0de7fc21dbbda4f059cedfe916b736e8bb17b7fe6\"\n  },\n  \"SeveritySource\": \"ghsa\",\n  \"PrimaryURL\": \"https://avd.aquasec.com/nvd/cve-2025-31650\",\n  \"DataSource\": {\n    \"ID\": \"ghsa\",\n    \"Name\": \"GitHub Security Advisory Maven\",\n    \"URL\": \"https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven\"\n  },\n  \"Fingerprint\": \"sha256:fb5a8f1daec39095124f216a6fb104b77885a9e39d8e6b23175b7056920cfb8c\",\n  \"Title\": \"tomcat: Apache Tomcat: DoS via malformed HTTP/2 PRIORITY_UPDATE frame\",\n  \"Description\": \"Improper Input Validation vulnerability in Apache Tomcat. Incorrect error handling for some invalid HTTP priority headers resulted in incomplete clean-up of the failed request which created a memory leak. A large number of such requests could trigger an OutOfMemoryException resulting in a denial of service.\\n\\nThis issue affects Apache Tomcat: from 9.0.76 through 9.0.102, from 10.1.10 through 10.1.39, from 11.0.0-M2 through 11.0.5.\\nThe following versions were EOL at the time the CVE was created but are \\nknown to be affected: 8.5.90 though 8.5.100.\\n\\n\\nUsers are recommended to upgrade to version 9.0.104, 10.1.40 or 11.0.6 which fix the issue.\",\n  \"Severity\": \"MEDIUM\",\n  \"CweIDs\": [\n    \"CWE-459\"\n  ],\n  \"VendorSeverity\": {\n    \"alma\": 3,\n    \"amazon\": 3,\n    \"bitnami\": 3,\n    \"ghsa\": 2,\n    \"nvd\": 3,\n    \"oracle-oval\": 3,\n    \"photon\": 3,\n    \"redhat\": 3,\n    \"rocky\": 3,\n    \"ubuntu\": 2\n  },\n  \"CVSS\": {\n    \"bitnami\": {\n      \"V3Vector\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H\",\n      \"V3Score\": 7.5\n    },\n    \"ghsa\": {\n      \"V40Vector\": \"CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:U\",\n      \"V40Score\": 6.6\n    },\n    \"nvd\": {\n      \"V3Vector\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H\",\n      \"V3Score\": 7.5\n    },\n    \"redhat\": {\n      \"V3Vector\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H\",\n      \"V3Score\": 7.5\n    }\n  },\n  \"References\": [\n    \"http://www.openwall.com/lists/oss-security/2025/04/28/2\",\n    \"https://access.redhat.com/errata/RHSA-2025:11332\",\n    \"https://access.redhat.com/errata/RHSA-2025:11335\",\n    \"https://access.redhat.com/security/cve/CVE-2025-31650\"\n  ],\n  \"PublishedDate\": \"2025-04-28T20:15:20.653Z\",\n  \"LastModifiedDate\": \"2026-06-17T09:10:43.967Z\"\n}",
+          "refs": [
+            {
+              "url": "https://avd.aquasec.com/nvd/cve-2025-31650"
+            },
+            {
+              "url": "http://www.openwall.com/lists/oss-security/2025/04/28/2"
+            },
+            {
+              "url": "https://access.redhat.com/errata/RHSA-2025:11332"
+            },
+            {
+              "url": "https://access.redhat.com/errata/RHSA-2025:11335"
+            },
+            {
+              "url": "https://access.redhat.com/security/cve/CVE-2025-31650"
+            }
+          ],
+          "title": "Trivy found CVE-2025-31650 in org.apache.tomcat.embed:tomcat-embed-core@10.1.36",
+          "verificationMethod": "automated"
+        },
+        {
+          "affectedPackages": [
+            {
+              "ecosystem": "maven",
+              "fixedInVersion": "10.0.0.1, 9.4.12.1",
+              "name": "org.jruby:jruby",
+              "purl": "pkg:maven/org.jruby/jruby@9.4.12.0",
+              "version": "9.4.12.0"
+            }
+          ],
+          "cvss": [
+            {
+              "baseScore": 5.7,
+              "baseSeverity": "medium",
+              "baseVector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N/E:P",
+              "source": "ghsa",
+              "version": "4.0"
+            },
+            {
+              "baseScore": 3.7,
+              "baseSeverity": "low",
+              "baseVector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+              "source": "nvd",
+              "version": "3.1"
+            },
+            {
+              "baseScore": 6.5,
+              "baseSeverity": "medium",
+              "baseVector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N",
+              "source": "redhat",
+              "version": "3.1"
+            }
+          ],
+          "cwe": [
+            "CWE-295"
+          ],
+          "descriptions": [
+            {
+              "data": "JRuby-OpenSSL is an add-on gem for JRuby that emulates the Ruby OpenSSL native library. Starting in JRuby-OpenSSL version 0.12.1 and prior to version 0.15.4 (corresponding to JRuby versions starting in 9.3.4.0 prior to 9.4.12.1 and 10.0.0.0 prior to 10.0.0.1), when verifying SSL certificates, JRuby-OpenSSL does not verify that the hostname presented in the certificate matches the one the user tries to connect to. This means a man-in-the-middle could just present any valid cert for a completely different domain they own, and JRuby would accept the cert. Anybody using JRuby to make requests of external APIs, or scraping the web, that depends on https to connect securely. JRuby-OpenSSL version 0.15.4 contains a fix for the issue. This fix is included in JRuby versions 10.0.0.1 and 9.4.12.1.",
+              "label": "default"
+            },
+            {
+              "data": "Fixed in version 10.0.0.1, 9.4.12.1.",
+              "label": "fix"
+            }
+          ],
+          "results": [
+            {
+              "codeDesc": "Package: org.jruby:jruby@9.4.12.0 | Type: jar | Location: home/webgoat/webgoat.jar/BOOT-INF/lib/jruby-9.4.12.0.jar | Fixed: 10.0.0.1, 9.4.12.1",
+              "message": "Severity: MEDIUM",
+              "startTime": "2026-08-14T00:00:00Z",
+              "status": "failed"
+            }
+          ],
+          "sourceLocation": {
+            "ref": "home/webgoat/webgoat.jar/BOOT-INF/lib/jruby-9.4.12.0.jar"
+          },
+          "id": "Trivy/CVE-2025-46551",
+          "impact": 0.5,
+          "tags": {
+            "cci": [
+              "CCI-001643",
+              "CCI-003173"
+            ],
+            "class": "lang-pkgs",
+            "data_source": "GitHub Security Advisory Maven",
+            "nist": [
+              "SA-11",
+              "RA-5"
+            ],
+            "published_date": "2025-05-07T17:15:58.153Z",
+            "severity_source": "ghsa",
+            "trivy_type": "jar",
+            "vendor_severity": {
+              "ghsa": 2,
+              "nvd": 1,
+              "redhat": 2,
+              "ruby-advisory-db": 1
+            }
+          },
+          "code": "{\n  \"VulnerabilityID\": \"CVE-2025-46551\",\n  \"VendorIDs\": [\n    \"GHSA-72qj-48g4-5xgx\"\n  ],\n  \"PkgName\": \"org.jruby:jruby\",\n  \"PkgPath\": \"home/webgoat/webgoat.jar/BOOT-INF/lib/jruby-9.4.12.0.jar\",\n  \"PkgIdentifier\": {\n    \"PURL\": \"pkg:maven/org.jruby/jruby@9.4.12.0\",\n    \"UID\": \"f1ab730ef84dc5f3\"\n  },\n  \"InstalledVersion\": \"9.4.12.0\",\n  \"FixedVersion\": \"10.0.0.1, 9.4.12.1\",\n  \"Status\": \"fixed\",\n  \"Layer\": {\n    \"Digest\": \"sha256:307ac9d4e99939465c7ae6235f951c371a4f2792c96f50fb6a65556fb3147350\",\n    \"DiffID\": \"sha256:1a892a854c70946b878b2ec0de7fc21dbbda4f059cedfe916b736e8bb17b7fe6\"\n  },\n  \"SeveritySource\": \"ghsa\",\n  \"PrimaryURL\": \"https://avd.aquasec.com/nvd/cve-2025-46551\",\n  \"DataSource\": {\n    \"ID\": \"ghsa\",\n    \"Name\": \"GitHub Security Advisory Maven\",\n    \"URL\": \"https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven\"\n  },\n  \"Fingerprint\": \"sha256:f26c74d0e3bf0b0a56573492deac52489156a41b03a619b62c28eb362ff0afb0\",\n  \"Title\": \"jruby-openssl: jruby: JRuby-OpenSSL has hostname verification disabled by default\",\n  \"Description\": \"JRuby-OpenSSL is an add-on gem for JRuby that emulates the Ruby OpenSSL native library. Starting in JRuby-OpenSSL version 0.12.1 and prior to version 0.15.4 (corresponding to JRuby versions starting in 9.3.4.0 prior to 9.4.12.1 and 10.0.0.0 prior to 10.0.0.1), when verifying SSL certificates, JRuby-OpenSSL does not verify that the hostname presented in the certificate matches the one the user tries to connect to. This means a man-in-the-middle could just present any valid cert for a completely different domain they own, and JRuby would accept the cert. Anybody using JRuby to make requests of external APIs, or scraping the web, that depends on https to connect securely. JRuby-OpenSSL version 0.15.4 contains a fix for the issue. This fix is included in JRuby versions 10.0.0.1 and 9.4.12.1.\",\n  \"Severity\": \"MEDIUM\",\n  \"CweIDs\": [\n    \"CWE-295\"\n  ],\n  \"VendorSeverity\": {\n    \"ghsa\": 2,\n    \"nvd\": 1,\n    \"redhat\": 2,\n    \"ruby-advisory-db\": 1\n  },\n  \"CVSS\": {\n    \"ghsa\": {\n      \"V40Vector\": \"CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N/E:P\",\n      \"V40Score\": 5.7\n    },\n    \"nvd\": {\n      \"V3Vector\": \"CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N\",\n      \"V3Score\": 3.7\n    },\n    \"redhat\": {\n      \"V3Vector\": \"CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N\",\n      \"V3Score\": 6.5\n    }\n  },\n  \"References\": [\n    \"https://access.redhat.com/security/cve/CVE-2025-46551\",\n    \"https://bsky.app/profile/jrubyproject.bsky.social/post/3lolurlze3p2s\",\n    \"https://github.com/advisories/GHSA-72qj-48g4-5xgx\",\n    \"https://github.com/jruby/jruby-openssl\"\n  ],\n  \"PublishedDate\": \"2025-05-07T17:15:58.153Z\",\n  \"LastModifiedDate\": \"2026-06-17T09:26:36.93Z\"\n}",
+          "refs": [
+            {
+              "url": "https://avd.aquasec.com/nvd/cve-2025-46551"
+            },
+            {
+              "url": "https://access.redhat.com/security/cve/CVE-2025-46551"
+            },
+            {
+              "url": "https://bsky.app/profile/jrubyproject.bsky.social/post/3lolurlze3p2s"
+            },
+            {
+              "url": "https://github.com/advisories/GHSA-72qj-48g4-5xgx"
+            },
+            {
+              "url": "https://github.com/jruby/jruby-openssl"
+            }
+          ],
+          "title": "Trivy found CVE-2025-46551 in org.jruby:jruby@9.4.12.0",
+          "verificationMethod": "automated"
+        },
+        {
+          "descriptions": [
+            {
+              "data": "Package adduser uses the GPL-2.0-or-later license (category: restricted).",
+              "label": "default"
+            }
+          ],
+          "results": [
+            {
+              "codeDesc": "adduser: GPL-2.0-or-later license",
+              "startTime": "2026-08-14T00:00:00Z",
+              "status": "failed"
+            }
+          ],
+          "id": "Trivy/license/adduser/GPL-2.0-or-later",
+          "impact": 0.7,
+          "tags": {
+            "cci": [
+              "CCI-001643",
+              "CCI-003173"
+            ],
+            "class": "license",
+            "confidence": 1,
+            "license_category": "restricted",
+            "nist": [
+              "SA-11",
+              "RA-5"
+            ],
+            "package": "adduser"
+          },
+          "code": "{\n  \"Severity\": \"HIGH\",\n  \"Category\": \"restricted\",\n  \"PkgName\": \"adduser\",\n  \"FilePath\": \"\",\n  \"Name\": \"GPL-2.0-or-later\",\n  \"Text\": \"\",\n  \"Confidence\": 1,\n  \"Link\": \"\"\n}",
+          "title": "GPL-2.0-or-later (restricted)",
+          "verificationMethod": "automated"
+        },
+        {
+          "descriptions": [
+            {
+              "data": "Package adduser uses the GPL-2.0-only license (category: restricted).",
+              "label": "default"
+            }
+          ],
+          "results": [
+            {
+              "codeDesc": "adduser: GPL-2.0-only license",
+              "startTime": "2026-08-14T00:00:00Z",
+              "status": "failed"
+            }
+          ],
+          "id": "Trivy/license/adduser/GPL-2.0-only",
+          "impact": 0.7,
+          "tags": {
+            "cci": [
+              "CCI-001643",
+              "CCI-003173"
+            ],
+            "class": "license",
+            "confidence": 1,
+            "license_category": "restricted",
+            "nist": [
+              "SA-11",
+              "RA-5"
+            ],
+            "package": "adduser"
+          },
+          "code": "{\n  \"Severity\": \"HIGH\",\n  \"Category\": \"restricted\",\n  \"PkgName\": \"adduser\",\n  \"FilePath\": \"\",\n  \"Name\": \"GPL-2.0-only\",\n  \"Text\": \"\",\n  \"Confidence\": 1,\n  \"Link\": \"\"\n}",
+          "title": "GPL-2.0-only (restricted)",
+          "verificationMethod": "automated"
+        },
+        {
+          "descriptions": [
+            {
+              "data": "Package apt uses the GPL-2.0-or-later license (category: restricted).",
+              "label": "default"
+            }
+          ],
+          "results": [
+            {
+              "codeDesc": "apt: GPL-2.0-or-later license",
+              "startTime": "2026-08-14T00:00:00Z",
+              "status": "failed"
+            }
+          ],
+          "id": "Trivy/license/apt/GPL-2.0-or-later",
+          "impact": 0.7,
+          "tags": {
+            "cci": [
+              "CCI-001643",
+              "CCI-003173"
+            ],
+            "class": "license",
+            "confidence": 1,
+            "license_category": "restricted",
+            "nist": [
+              "SA-11",
+              "RA-5"
+            ],
+            "package": "apt"
+          },
+          "code": "{\n  \"Severity\": \"HIGH\",\n  \"Category\": \"restricted\",\n  \"PkgName\": \"apt\",\n  \"FilePath\": \"\",\n  \"Name\": \"GPL-2.0-or-later\",\n  \"Text\": \"\",\n  \"Confidence\": 1,\n  \"Link\": \"\"\n}",
+          "title": "GPL-2.0-or-later (restricted)",
+          "verificationMethod": "automated"
+        },
+        {
+          "descriptions": [
+            {
+              "data": "Package ch.qos.logback:logback-classic uses the EPL-1.0 license (category: reciprocal).",
+              "label": "default"
+            }
+          ],
+          "results": [
+            {
+              "codeDesc": "ch.qos.logback:logback-classic: EPL-1.0 license",
+              "startTime": "2026-08-14T00:00:00Z",
+              "status": "failed"
+            }
+          ],
+          "sourceLocation": {
+            "ref": "home/webgoat/webgoat.jar/BOOT-INF/lib/logback-classic-1.5.16.jar"
+          },
+          "id": "Trivy/license/ch.qos.logback:logback-classic/EPL-1.0",
+          "impact": 0.5,
+          "tags": {
+            "cci": [
+              "CCI-001643",
+              "CCI-003173"
+            ],
+            "class": "license",
+            "confidence": 1,
+            "license_category": "reciprocal",
+            "nist": [
+              "SA-11",
+              "RA-5"
+            ],
+            "package": "ch.qos.logback:logback-classic"
+          },
+          "code": "{\n  \"Severity\": \"MEDIUM\",\n  \"Category\": \"reciprocal\",\n  \"PkgName\": \"ch.qos.logback:logback-classic\",\n  \"FilePath\": \"home/webgoat/webgoat.jar/BOOT-INF/lib/logback-classic-1.5.16.jar\",\n  \"Name\": \"EPL-1.0\",\n  \"Text\": \"\",\n  \"Confidence\": 1,\n  \"Link\": \"\"\n}",
+          "title": "EPL-1.0 (reciprocal)",
+          "verificationMethod": "automated"
+        },
+        {
+          "descriptions": [
+            {
+              "data": "Package ch.qos.logback:logback-classic uses the LGPL-2.1-only license (category: restricted).",
+              "label": "default"
+            }
+          ],
+          "results": [
+            {
+              "codeDesc": "ch.qos.logback:logback-classic: LGPL-2.1-only license",
+              "startTime": "2026-08-14T00:00:00Z",
+              "status": "failed"
+            }
+          ],
+          "sourceLocation": {
+            "ref": "home/webgoat/webgoat.jar/BOOT-INF/lib/logback-classic-1.5.16.jar"
+          },
+          "id": "Trivy/license/ch.qos.logback:logback-classic/LGPL-2.1-only",
+          "impact": 0.7,
+          "tags": {
+            "cci": [
+              "CCI-001643",
+              "CCI-003173"
+            ],
+            "class": "license",
+            "confidence": 1,
+            "license_category": "restricted",
+            "nist": [
+              "SA-11",
+              "RA-5"
+            ],
+            "package": "ch.qos.logback:logback-classic"
+          },
+          "code": "{\n  \"Severity\": \"HIGH\",\n  \"Category\": \"restricted\",\n  \"PkgName\": \"ch.qos.logback:logback-classic\",\n  \"FilePath\": \"home/webgoat/webgoat.jar/BOOT-INF/lib/logback-classic-1.5.16.jar\",\n  \"Name\": \"LGPL-2.1-only\",\n  \"Text\": \"\",\n  \"Confidence\": 1,\n  \"Link\": \"\"\n}",
+          "title": "LGPL-2.1-only (restricted)",
+          "verificationMethod": "automated"
+        },
+        {
+          "descriptions": [
+            {
+              "data": "Package ch.qos.logback:logback-core uses the EPL-1.0 license (category: reciprocal).",
+              "label": "default"
+            }
+          ],
+          "results": [
+            {
+              "codeDesc": "ch.qos.logback:logback-core: EPL-1.0 license",
+              "startTime": "2026-08-14T00:00:00Z",
+              "status": "failed"
+            }
+          ],
+          "sourceLocation": {
+            "ref": "home/webgoat/webgoat.jar/BOOT-INF/lib/logback-core-1.5.16.jar"
+          },
+          "id": "Trivy/license/ch.qos.logback:logback-core/EPL-1.0",
+          "impact": 0.5,
+          "tags": {
+            "cci": [
+              "CCI-001643",
+              "CCI-003173"
+            ],
+            "class": "license",
+            "confidence": 1,
+            "license_category": "reciprocal",
+            "nist": [
+              "SA-11",
+              "RA-5"
+            ],
+            "package": "ch.qos.logback:logback-core"
+          },
+          "code": "{\n  \"Severity\": \"MEDIUM\",\n  \"Category\": \"reciprocal\",\n  \"PkgName\": \"ch.qos.logback:logback-core\",\n  \"FilePath\": \"home/webgoat/webgoat.jar/BOOT-INF/lib/logback-core-1.5.16.jar\",\n  \"Name\": \"EPL-1.0\",\n  \"Text\": \"\",\n  \"Confidence\": 1,\n  \"Link\": \"\"\n}",
+          "title": "EPL-1.0 (reciprocal)",
+          "verificationMethod": "automated"
+        }
+      ],
+      "resultsChecksum": {
+        "algorithm": "sha256",
+        "value": "d282e111179f285b2a747546a4dcee44cfe7227e5a9a95145505bc01e3b0fbaa"
+      },
+      "name": "Trivy Scan",
+      "title": "webgoat/webgoat:latest"
+    }
+  ],
+  "components": [
+    {
+      "integrity": [
+        {
+          "algorithm": "sha256",
+          "value": "3101bd9e7bcfe122d7ef91e690ef3720de36cc4e86b3d06763a1ddf2e2751a4b"
+        }
+      ],
+      "labels": {
+        "architecture": "amd64"
+      },
+      "name": "webgoat/webgoat:latest",
+      "type": "containerImage",
+      "osName": "ubuntu",
+      "osVersion": "24.04",
+      "imageId": "sha256:d8434d588ee36502faa03b6027b75d874edb641f072ce00ecf8eaca548f7af61",
+      "image": "webgoat/webgoat@sha256:3101bd9e7bcfe122d7ef91e690ef3720de36cc4e86b3d06763a1ddf2e2751a4b"
+    }
+  ],
+  "generator": {
+    "name": "trivy-to-hdf",
+    "version": "1.0.0"
+  },
+  "timestamp": "2026-08-14T00:00:00Z",
+  "tool": {
+    "name": "Trivy",
+    "version": "0.74.0"
+  }
+}

@@ -319,3 +319,9 @@ func TestUnratedSeverityMarker(t *testing.T) {
 		assert.NotContains(t, req.Tags, "severity_rating", id)
 	}
 }
+
+func TestSnapshots(t *testing.T) {
+	shared.RunSnapshotTests(t, "trivy-to-hdf", func(input []byte) (interface{}, error) {
+		return ConvertTrivyToHDF(input, "1.0.0")
+	})
+}
