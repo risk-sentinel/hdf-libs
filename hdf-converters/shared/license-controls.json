@@ -1,0 +1,6 @@
+{
+  "$comment": "The NIST 800-53 Rev 5 controls and CCIs a license finding evidences (ADR-0028 Decision 1). Read by shared/go/converterutil_test.go and shared/typescript/converterutil.test.ts so the Go and TypeScript lists cannot drift apart. CCI-001726 and CCI-001728 map to CM-10 a; CCI-001735 to CM-10 (1).",
+  "nist": ["CM-10", "CM-10 (1)"],
+  "cci": ["CCI-001726", "CCI-001728", "CCI-001735"],
+  "controlType": "operational"
+}

@@ -139,6 +139,15 @@ var DefaultRemediationNIST = []string{"SI-2", "RA-5"}
 // dependency/inventory management tools (CM-8: System Component Inventory).
 var DefaultComponentManagementNIST = []string{"CM-8"}
 
+// DefaultLicenseNIST is what a license finding evidences (ADR-0028): CM-10
+// Software Usage Restrictions and CM-10 (1) Open-source Software. It is chosen by
+// what the finding is, so it is not a fallback bundle and derives a controlType.
+var DefaultLicenseNIST = []string{"CM-10", "CM-10 (1)"}
+
+// DefaultLicenseCCI holds DefaultLicenseNIST's CCIs: software used per contract
+// and per copyright (CM-10 a), and open-source restrictions established (CM-10 (1)).
+var DefaultLicenseCCI = []string{"CCI-001726", "CCI-001728", "CCI-001735"}
+
 // DefaultConfigManagementNIST is the canonical NIST 800-53 fallback for
 // configuration-compliance checks with no specific mapping (CM-6: Configuration
 // Settings). Every AWS Config managed rule evaluates a resource setting, so CM-6

@@ -3,7 +3,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, it, expect, vi } from 'vitest';
 import { ControlType, Ecosystem, VerificationMethodEnum } from '@mitre/hdf-schema';
-import { buildAffectedPackage, defaultOverrideExpiry, oscalSeverityFromHdf, ecosystemFromPurlType, inputChecksum, buildNistCciTags, limitArray, limitArrayWithWarning, extractCWEIDs, validateInputSize, DEFAULT_MAX_INPUT_SIZE, ensureArray, deriveControlTypeFromTags, deriveVerificationMethod, buildHdfResults, buildNoFindingsRequirement, digestToChecksums, markUnratedSeverity, firstNonEmpty, requireHdfResults, requireHdfAmendments, parseSeverity, packageInstanceId, earliestResultStartTime, GO_ZERO_TIME,
+import { DEFAULT_LICENSE_CCI_TAGS, DEFAULT_LICENSE_NIST_TAGS, buildAffectedPackage, defaultOverrideExpiry, oscalSeverityFromHdf, ecosystemFromPurlType, inputChecksum, buildNistCciTags, limitArray, limitArrayWithWarning, extractCWEIDs, validateInputSize, DEFAULT_MAX_INPUT_SIZE, ensureArray, deriveControlTypeFromTags, deriveVerificationMethod, buildHdfResults, buildNoFindingsRequirement, digestToChecksums, markUnratedSeverity, firstNonEmpty, requireHdfResults, requireHdfAmendments, parseSeverity, packageInstanceId, earliestResultStartTime, GO_ZERO_TIME,
   synthesizedNoResultsResult,
 } from './converterutil.js';
 import { DEFAULT_MAX_INPUT_SIZE as UTIL_DEFAULT_MAX_INPUT_SIZE } from '@mitre/hdf-utilities';
@@ -497,6 +497,21 @@ describe('markUnratedSeverity', () => {
       markUnratedSeverity(tags, sev);
       expect(tags, sev).not.toHaveProperty('severity_rating');
     }
+  });
+});
+
+describe('DEFAULT_LICENSE_NIST_TAGS — the controls a license finding evidences', () => {
+  const want = JSON.parse(
+    readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'license-controls.json'), 'utf-8'),
+  ) as { nist: string[]; cci: string[]; controlType: string };
+
+  it('matches the shared file, as Go does', () => {
+    expect(DEFAULT_LICENSE_NIST_TAGS).toEqual(want.nist);
+    expect(DEFAULT_LICENSE_CCI_TAGS).toEqual(want.cci);
+  });
+
+  it('derives its controlType, since it is not a fallback bundle', () => {
+    expect(deriveControlTypeFromTags(DEFAULT_LICENSE_NIST_TAGS)).toBe(want.controlType);
   });
 });
 
