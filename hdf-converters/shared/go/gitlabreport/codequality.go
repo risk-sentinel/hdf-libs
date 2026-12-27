@@ -42,6 +42,12 @@ func ExportCodeQuality(input []byte, converterName string, opts Options) ([]byte
 	if err != nil {
 		return nil, err
 	}
+	return encodeCodeQuality(report, converterName, opts)
+}
+
+// encodeCodeQuality checks a built report against the field table, warns of
+// what it left out, and encodes it.
+func encodeCodeQuality(report CodeQualityReport, converterName string, opts Options) ([]byte, error) {
 	if err := CheckCodeQuality(report.Issues); err != nil {
 		return nil, fmt.Errorf("%s: the report does not meet GitLab's Code Quality field table: %w", converterName, err)
 	}

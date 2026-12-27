@@ -310,6 +310,18 @@ func TestCodeQuality_RejectsInvalidInput(t *testing.T) {
 	assert.Error(t, err)
 }
 
+// A report that fails GitLab's field table is an error: nothing is written or warned.
+func TestCodeQuality_FailingTheFieldTableIsNeverWritten(t *testing.T) {
+	logs := captureLog(t)
+	bad := validIssue()
+	bad["description"] = ""
+	report := CodeQualityReport{Issues: []any{bad}, Skipped: map[string]int{SkipNoLine: 1}, Rerooted: 1}
+	out, err := encodeCodeQuality(report, testConverter, Options{})
+	assert.Nil(t, out)
+	assert.EqualError(t, err, "hdf-to-gitlab-test: the report does not meet GitLab's Code Quality field table: issue 0: description must be a non-empty string")
+	assert.Empty(t, logs.String())
+}
+
 func validIssue() map[string]any {
 	return map[string]any{
 		"description": "d", "check_name": "c", "fingerprint": "f", "severity": "major",

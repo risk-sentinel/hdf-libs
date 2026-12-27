@@ -890,7 +890,11 @@ export async function exportCodeQuality(input: string, converterName: string, op
   if (options.version) {
     throw new Error(`${converterName}: GitLab Code Quality has no schema versions; drop "@${options.version}"`);
   }
-  const report = await buildCodeQuality(input, converterName, options);
+  return encodeCodeQuality(await buildCodeQuality(input, converterName, options), converterName, options);
+}
+
+/** Checks a built report, warns, and encodes it. Mirrors Go's encodeCodeQuality. */
+export function encodeCodeQuality(report: CodeQualityReport, converterName: string, options: Options): string {
   try {
     checkCodeQuality(report.issues);
   } catch (e) {
