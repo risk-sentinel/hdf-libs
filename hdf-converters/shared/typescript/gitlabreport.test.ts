@@ -11,10 +11,12 @@ const results_ = results;
 import type { EvaluatedRequirement, HDFResults } from '@mitre/hdf-schema';
 import {
   DEFAULT_VERSION,
+  SKIP_NO_LINE,
   VERSIONS,
   buildCodeQuality,
   buildReport,
   checkCodeQuality,
+  encodeCodeQuality,
   exportCodeQuality,
   exportReport,
   packages,
@@ -1257,6 +1259,16 @@ describe('Code Quality', () => {
   it.each([4.5, 0, 2 ** 53])('leaves out end line %s', async (end) => {
     const [issue] = await issuesOf(results(failed('R', { tags: atLines(3, end) })));
     expect(lines(issue)).toEqual({ begin: 3 });
+  });
+
+  it('never writes or warns for a report that fails the field table', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const bad = { description: '', check_name: 'c', fingerprint: 'f', severity: 'major', location: { path: 'a.py', lines: { begin: 3 } } };
+    const report = { issues: [bad], skipped: { [SKIP_NO_LINE]: 1 }, rerooted: 1 };
+    expect(() => encodeCodeQuality(report, 'hdf-to-gitlab-test', {})).toThrow(
+      "hdf-to-gitlab-test: the report does not meet GitLab's Code Quality field table: issue 0: description must be a non-empty string"
+    );
+    expect(warn).not.toHaveBeenCalled();
   });
 
   describe('checkCodeQuality: the documented field table', () => {
