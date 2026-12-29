@@ -427,6 +427,16 @@ export function ensureArray<T>(value: T | T[] | undefined | null): T[] {
 export const DEFAULT_REMEDIATION_NIST_TAGS = ['SI-2', 'RA-5'];
 
 /**
+ * What a license finding evidences (ADR-0028): CM-10 Software Usage Restrictions
+ * and CM-10 (1) Open-source Software. Not a fallback bundle, so it derives a
+ * controlType. Mirrors Go shared.DefaultLicenseNIST.
+ */
+export const DEFAULT_LICENSE_NIST_TAGS = ['CM-10', 'CM-10 (1)'];
+
+/** DEFAULT_LICENSE_NIST_TAGS's CCIs. Mirrors Go shared.DefaultLicenseCCI. */
+export const DEFAULT_LICENSE_CCI_TAGS = ['CCI-001726', 'CCI-001728', 'CCI-001735'];
+
+/**
  * Map a PURL `type` segment to the AffectedPackage `ecosystem` enum.
  * Unknown types fall back to `generic`, which the schema enum permits
  * as a catch-all.

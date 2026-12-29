@@ -1,0 +1,48 @@
+{
+  "baselines": [
+    {
+      "requirements": [
+        {
+          "descriptions": [
+            {
+              "data": "Trivy scanned emptydir and reported zero findings.",
+              "label": "default"
+            }
+          ],
+          "results": [
+            {
+              "codeDesc": "Trivy scanned emptydir and reported zero findings.",
+              "startTime": "2026-08-14T00:00:00Z",
+              "status": "passed"
+            }
+          ],
+          "id": "trivy-no-findings",
+          "impact": 0,
+          "tags": {},
+          "title": "No findings reported"
+        }
+      ],
+      "resultsChecksum": {
+        "algorithm": "sha256",
+        "value": "2415d1a84c97b36f34c77e90bf683f8776e69549142bace9d94ccb053637732e"
+      },
+      "name": "Trivy Scan",
+      "title": "emptydir"
+    }
+  ],
+  "components": [
+    {
+      "name": "emptydir",
+      "type": "artifact"
+    }
+  ],
+  "generator": {
+    "name": "trivy-to-hdf",
+    "version": "1.0.0"
+  },
+  "timestamp": "2026-08-14T00:00:00Z",
+  "tool": {
+    "name": "Trivy",
+    "version": "0.74.0"
+  }
+}

@@ -792,6 +792,23 @@ func TestRequireHDFAmendments_KeyedOnOverrides(t *testing.T) {
 // firstNonEmptyCase is one row of the table the TypeScript peer also reads, so the two
 // implementations are asserted against ONE definition rather than two literals
 // that can drift apart.
+// The license lists are defined in both languages, so both tests read one file.
+func TestDefaultLicenseNIST_MatchesSharedFile(t *testing.T) {
+	raw, err := os.ReadFile(filepath.Join(getSharedDir(), "..", "license-controls.json"))
+	require.NoError(t, err)
+	var want struct {
+		NIST        []string `json:"nist"`
+		CCI         []string `json:"cci"`
+		ControlType string   `json:"controlType"`
+	}
+	require.NoError(t, json.Unmarshal(raw, &want))
+	assert.Equal(t, want.NIST, DefaultLicenseNIST)
+	assert.Equal(t, want.CCI, DefaultLicenseCCI)
+	ct := DeriveControlTypeFromTags(DefaultLicenseNIST)
+	require.NotNil(t, ct, "the license list is not a fallback bundle")
+	assert.Equal(t, want.ControlType, string(*ct))
+}
+
 type firstNonEmptyCase struct {
 	Name       string   `json:"name"`
 	Candidates []string `json:"candidates"`

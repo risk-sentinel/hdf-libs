@@ -5,7 +5,6 @@
 package trivy
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"regexp"
@@ -653,11 +652,11 @@ func pkgLabel(name, version string) string {
 }
 
 func indentRaw(raw json.RawMessage) string {
-	var buf bytes.Buffer
-	if err := json.Indent(&buf, raw, "", "  "); err != nil {
+	code, err := shared.IndentRecordJSON(raw)
+	if err != nil {
 		return string(raw)
 	}
-	return buf.String()
+	return code
 }
 
 // digestPart returns the "<algo>:<hex>" digest portion of a repo digest
