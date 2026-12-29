@@ -6,6 +6,35 @@ Both files are real **Trivy 0.74.0** output (the current release as of 2026-08-1
 
 ## input/
 
+### `nginx-license.json`
+Real `trivy image` scan of the public **nginx** image, pinned by digest, run on 2026-12-27:
+
+```
+trivy image -q --scanners vuln,license --list-all-pkgs --format json \
+  nginx@sha256:d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7
+```
+
+sha256 of the scan as retrieved: `416a606b2b67c65dd04a0ea6f88a425b63be3e43368298d4c6fa23e665d74df7`
+(2,341,184 bytes: 152 packages, 480 vulnerabilities, 934 licenses).
+
+**Trim, whole elements dropped, no string edited:** the first two licenses of each
+category in document order (restricted, unknown, notice, reciprocal, unencumbered; the
+scan has no forbidden or permissive license), the `Packages` entries those licenses
+name (6), and for each of those packages its first vulnerability (1 in all). The kept
+elements are re-serialized as Trivy writes them; the serializer reproduced the full
+scan byte for byte before the trim. Unlike `image-webgoat.json`, every licensed package
+keeps its inventory entry, so the license-to-purl match is testable.
+
+Field map (license finding to HDF): `PkgName` to `tags.package` and the requirement id;
+`Name` to the id and title; `Category` to `tags.license_category` and the status;
+`Severity` to `impact`; `Packages[].Identifier.PURL` of the same-named package to
+`affectedPackages[0].purl`.
+
+**Redacted:** `CreatedAt` was written in the scanning machine's local offset
+(`2026-12-27T09:01:54.859014-06:00`); it is the same instant in UTC,
+`2026-12-27T15:01:54.859014Z`. Nothing else is host data: the paths are in-image and
+the digests are the public image's.
+
 ### `image-webgoat.json`
 Real `trivy image` scan of the public **OWASP WebGoat** container image:
 
@@ -82,6 +111,7 @@ A version below is what the fixture *says about itself*; where a format carries 
 - `empty.json` — Trivy 0.74.0 (`SchemaVersion 2; Trivy/Metadata keys: ['Version']`).
 - `fs-misconfig-secret.json` — Trivy 0.74.0 (`SchemaVersion 2; Trivy/Metadata keys: ['Version']`).
 - `image-webgoat.json` — Trivy 0.74.0 (`SchemaVersion 2; Trivy/Metadata keys: ['Version']`).
+- `nginx-license.json` — Trivy 0.74.0 (`SchemaVersion 2`, `Trivy.Version`), read 2026-12-27.
 
 ## Schema
 

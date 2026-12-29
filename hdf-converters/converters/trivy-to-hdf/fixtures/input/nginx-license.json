@@ -1,0 +1,1005 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.74.0"
+  },
+  "ReportID": "01a2b805-c22b-7032-987b-b614a43e5f02",
+  "CreatedAt": "2026-12-27T15:01:54.859014Z",
+  "ArtifactID": "sha256:58e990f88085739a28dca97e53a89971f63fb6045c3e06f4aa43d08fd48d0f08",
+  "ArtifactName": "nginx@sha256:d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7",
+  "ArtifactType": "container_image",
+  "Metadata": {
+    "Size": 167264768,
+    "OS": {
+      "Family": "debian",
+      "Name": "13.8"
+    },
+    "ImageID": "sha256:55a13bb4bd5f1025f0378261f5d1099bbb6ab10fb2b92656e46ad667f426bdd2",
+    "DiffIDs": [
+      "sha256:5b11032656790007429937b1b817bd11c005fbae30d9dc7733e7fadbe47c8f92",
+      "sha256:234bb3630af379bffe8d17e43651ecbafc054cf5ce42e787c398c74bfe927ef3",
+      "sha256:095dbd25d9666f09d5fd1841c0590306a58ccc9db3b16937e053396f26ae33d8",
+      "sha256:b17bf111df3fba0f051e992191b3f7cb4e12b392eabae2ab4b8e54b2437448db",
+      "sha256:b463c603901a9fd084e3d832de84d52951e7b1e4689d4d096c03cf54a0a7507b",
+      "sha256:b913945e87d3261aee1e73a6cd38f0000d7b651554b9ad2285064b83ff74e653",
+      "sha256:71c7f081c820e825bbdba0938bd16994f2bb032b0c31654575eb3022b12776ab"
+    ],
+    "RepoDigests": [
+      "nginx@sha256:d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7"
+    ],
+    "Reference": "nginx@sha256:d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7",
+    "ImageConfig": {
+      "architecture": "amd64",
+      "created": "2026-12-19T02:17:17.916414205Z",
+      "history": [
+        {
+          "created": "2026-12-18T00:00:00Z",
+          "created_by": "# debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'",
+          "comment": "debuerreotype 0.18"
+        },
+        {
+          "created": "2026-12-19T02:17:17.766535858Z",
+          "created_by": "LABEL maintainer=NGINX Docker Maintainers \u003cdocker-maint@nginx.com\u003e",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-19T02:17:17.766535858Z",
+          "created_by": "ENV NGINX_VERSION=1.31.11",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-19T02:17:17.766535858Z",
+          "created_by": "ENV NJS_VERSION=1.0.2",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-19T02:17:17.766535858Z",
+          "created_by": "ENV NJS_RELEASE=1~trixie",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-19T02:17:17.766535858Z",
+          "created_by": "ENV ACME_VERSION=0.4.2",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-19T02:17:17.766535858Z",
+          "created_by": "ENV PKG_RELEASE=1~trixie",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-19T02:17:17.766535858Z",
+          "created_by": "ENV DYNPKG_RELEASE=1~trixie",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-19T02:17:17.766535858Z",
+          "created_by": "RUN /bin/sh -c set -x     \u0026\u0026 groupadd --system --gid 101 nginx     \u0026\u0026 useradd --system --gid nginx --no-create-home --home /nonexistent --comment \"nginx user\" --shell /bin/false --uid 101 nginx     \u0026\u0026 apt-get update     \u0026\u0026 apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     \u0026\u0026     NGINX_GPGKEYS=\"573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3\";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME=\"$(mktemp -d)\";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo \"Fetching GPG key $NGINX_GPGKEY from $server\";         gpg1 --batch --keyserver \"$server\" --keyserver-options timeout=10 --recv-keys \"$NGINX_GPGKEY\" \u0026\u0026 found=yes \u0026\u0026 break;     done;     test -z \"$found\" \u0026\u0026 echo \u003e\u00262 \"error: failed to fetch GPG key $NGINX_GPGKEY\" \u0026\u0026 exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS \u003e \"$NGINX_GPGKEY_PATH\" ;     rm -rf \"$GNUPGHOME\";     apt-get remove --purge --auto-remove -y gnupg1 \u0026\u0026 rm -rf /var/lib/apt/lists/*     \u0026\u0026 dpkgArch=\"$(dpkg --print-architecture)\"     \u0026\u0026 nginxPackages=\"         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     \"     \u0026\u0026 case \"$dpkgArch\" in         amd64|arm64)             echo \"deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx\" \u003e\u003e /etc/apt/sources.list.d/nginx.list             \u0026\u0026 apt-get update             ;;         *)             tempDir=\"$(mktemp -d)\"             \u0026\u0026 chmod 777 \"$tempDir\"                         \u0026\u0026 savedAptMark=\"$(apt-mark showmanual)\"                         \u0026\u0026 apt-get update             \u0026\u0026 apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             \u0026\u0026 (                 cd \"$tempDir\"                 \u0026\u0026 export CARGO_HOME=\"$tempDir/.cargo\"                 \u0026\u0026 REVISION=\"${NGINX_VERSION}-${PKG_RELEASE}\"                 \u0026\u0026 REVISION=${REVISION%~*}                 \u0026\u0026 curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 \u0026\u0026 PKGOSSCHECKSUM=\"f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz\"                 \u0026\u0026 if [ \"$(openssl sha512 -r ${REVISION}.tar.gz)\" = \"$PKGOSSCHECKSUM\" ]; then                     echo \"pkg-oss tarball checksum verification succeeded!\";                 else                     echo \"pkg-oss tarball checksum verification failed!\";                     exit 1;                 fi                 \u0026\u0026 tar xzvf ${REVISION}.tar.gz                 \u0026\u0026 cd pkg-oss-${REVISION}                 \u0026\u0026 cd debian                 \u0026\u0026 for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool=\"apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes\"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 \u0026\u0026 make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         \u0026\u0026 apt-mark showmanual | xargs apt-mark auto \u003e /dev/null             \u0026\u0026 { [ -z \"$savedAptMark\" ] || apt-mark manual $savedAptMark; }                         \u0026\u0026 ls -lAFh \"$tempDir\"             \u0026\u0026 ( cd \"$tempDir\" \u0026\u0026 dpkg-scanpackages . \u003e Packages )             \u0026\u0026 grep '^Package: ' \"$tempDir/Packages\"             \u0026\u0026 echo \"deb [ trusted=yes ] file://$tempDir ./\" \u003e /etc/apt/sources.list.d/temp.list             \u0026\u0026 apt-get -o Acquire::GzipIndexes=false update             ;;     esac         \u0026\u0026 apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     \u0026\u0026 apt-get remove --purge --auto-remove -y \u0026\u0026 rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         \u0026\u0026 if [ -n \"$tempDir\" ]; then         apt-get purge -y --auto-remove         \u0026\u0026 rm -rf \"$tempDir\" /etc/apt/sources.list.d/temp.list;     fi     \u0026\u0026 ln -sf /dev/stdout /var/log/nginx/access.log     \u0026\u0026 ln -sf /dev/stderr /var/log/nginx/error.log     \u0026\u0026 mkdir /docker-entrypoint.d # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-19T02:17:17.803000947Z",
+          "created_by": "COPY docker-entrypoint.sh / # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-19T02:17:17.830087769Z",
+          "created_by": "COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-19T02:17:17.859500805Z",
+          "created_by": "COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-19T02:17:17.887459779Z",
+          "created_by": "COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-19T02:17:17.916414205Z",
+          "created_by": "COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit",
+          "comment": "buildkit.dockerfile.v0"
+        },
+        {
+          "created": "2026-12-19T02:17:17.916414205Z",
+          "created_by": "ENTRYPOINT [\"/docker-entrypoint.sh\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-19T02:17:17.916414205Z",
+          "created_by": "EXPOSE map[80/tcp:{}]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-19T02:17:17.916414205Z",
+          "created_by": "STOPSIGNAL SIGQUIT",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        },
+        {
+          "created": "2026-12-19T02:17:17.916414205Z",
+          "created_by": "CMD [\"nginx\" \"-g\" \"daemon off;\"]",
+          "comment": "buildkit.dockerfile.v0",
+          "empty_layer": true
+        }
+      ],
+      "os": "linux",
+      "rootfs": {
+        "type": "layers",
+        "diff_ids": [
+          "sha256:5b11032656790007429937b1b817bd11c005fbae30d9dc7733e7fadbe47c8f92",
+          "sha256:234bb3630af379bffe8d17e43651ecbafc054cf5ce42e787c398c74bfe927ef3",
+          "sha256:095dbd25d9666f09d5fd1841c0590306a58ccc9db3b16937e053396f26ae33d8",
+          "sha256:b17bf111df3fba0f051e992191b3f7cb4e12b392eabae2ab4b8e54b2437448db",
+          "sha256:b463c603901a9fd084e3d832de84d52951e7b1e4689d4d096c03cf54a0a7507b",
+          "sha256:b913945e87d3261aee1e73a6cd38f0000d7b651554b9ad2285064b83ff74e653",
+          "sha256:71c7f081c820e825bbdba0938bd16994f2bb032b0c31654575eb3022b12776ab"
+        ]
+      },
+      "config": {
+        "Cmd": [
+          "nginx",
+          "-g",
+          "daemon off;"
+        ],
+        "Entrypoint": [
+          "/docker-entrypoint.sh"
+        ],
+        "Env": [
+          "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "NGINX_VERSION=1.31.11",
+          "NJS_VERSION=1.0.2",
+          "NJS_RELEASE=1~trixie",
+          "ACME_VERSION=0.4.2",
+          "PKG_RELEASE=1~trixie",
+          "DYNPKG_RELEASE=1~trixie"
+        ],
+        "Labels": {
+          "maintainer": "NGINX Docker Maintainers \u003cdocker-maint@nginx.com\u003e"
+        },
+        "ExposedPorts": {
+          "80/tcp": {}
+        },
+        "StopSignal": "SIGQUIT"
+      }
+    },
+    "Layers": [
+      {
+        "Size": 81551360,
+        "Digest": "sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b",
+        "DiffID": "sha256:5b11032656790007429937b1b817bd11c005fbae30d9dc7733e7fadbe47c8f92"
+      },
+      {
+        "Size": 85690368,
+        "Digest": "sha256:d91fe17b82dc7f0699fdcde4ec180c7ac41f93fa8f20e8b01f1aeeaf01b4e2b4",
+        "DiffID": "sha256:234bb3630af379bffe8d17e43651ecbafc054cf5ce42e787c398c74bfe927ef3"
+      },
+      {
+        "Size": 3584,
+        "Digest": "sha256:ab565037da215401f6f4551f83fa888d7b1e755492a5227315fc922851e9c7f3",
+        "DiffID": "sha256:095dbd25d9666f09d5fd1841c0590306a58ccc9db3b16937e053396f26ae33d8"
+      },
+      {
+        "Size": 4608,
+        "Digest": "sha256:147fd8b14fd093f531a20271c834ee0c2aa9908eae291c0e284bea1804e4c5ed",
+        "DiffID": "sha256:b17bf111df3fba0f051e992191b3f7cb4e12b392eabae2ab4b8e54b2437448db"
+      },
+      {
+        "Size": 2560,
+        "Digest": "sha256:220eb3f9e8fb47cfa00f4ab0f9b894de9f683476127acec5b9d1b2c326ff2427",
+        "DiffID": "sha256:b463c603901a9fd084e3d832de84d52951e7b1e4689d4d096c03cf54a0a7507b"
+      },
+      {
+        "Size": 5120,
+        "Digest": "sha256:c87a3ba02c07a27221dc65d76a08dc28a1e090a53c42318040c4fba280566219",
+        "DiffID": "sha256:b913945e87d3261aee1e73a6cd38f0000d7b651554b9ad2285064b83ff74e653"
+      },
+      {
+        "Size": 7168,
+        "Digest": "sha256:5a65bce0453a8bc036e3a85ef58bbde6fb52c7ae1bce040943c54d27d3fdacd5",
+        "DiffID": "sha256:71c7f081c820e825bbdba0938bd16994f2bb032b0c31654575eb3022b12776ab"
+      }
+    ]
+  },
+  "Results": [
+    {
+      "Target": "nginx@sha256:d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7 (debian 13.8)",
+      "Class": "os-pkgs",
+      "Type": "debian",
+      "Packages": [
+        {
+          "ID": "apt@3.0.4",
+          "Name": "apt",
+          "Identifier": {
+            "PURL": "pkg:deb/debian/apt@3.0.4?arch=amd64\u0026distro=debian-13.8",
+            "UID": "8d2fb20f1ec9a672"
+          },
+          "Version": "3.0.4",
+          "Arch": "amd64",
+          "SrcName": "apt",
+          "SrcVersion": "3.0.4",
+          "Licenses": [
+            "GPL-2.0-or-later",
+            "curl",
+            "BSD-3-Clause",
+            "MIT",
+            "GPL-2.0-only"
+          ],
+          "Maintainer": "APT Development Team \u003cdeity@lists.debian.org\u003e",
+          "Repository": {
+            "Class": "official"
+          },
+          "DependsOn": [
+            "base-passwd@3.6.7",
+            "debian-archive-keyring@2025.1",
+            "libapt-pkg7.0@3.0.4",
+            "libc6@2.41-12+deb13u6",
+            "libgcc-s1@14.2.0-19",
+            "libseccomp2@2.6.0-2",
+            "libssl3t64@3.5.10-1~deb13u1",
+            "libstdc++6@14.2.0-19",
+            "libsystemd0@257.13-1~deb13u1",
+            "sqv@1.3.0-3+b2"
+          ],
+          "Layer": {
+            "Digest": "sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b",
+            "DiffID": "sha256:5b11032656790007429937b1b817bd11c005fbae30d9dc7733e7fadbe47c8f92"
+          },
+          "InstalledFiles": [
+            "/usr/bin/apt",
+            "/usr/bin/apt-cache",
+            "/usr/bin/apt-cdrom",
+            "/usr/bin/apt-config",
+            "/usr/bin/apt-get",
+            "/usr/bin/apt-mark",
+            "/usr/lib/apt/apt-extracttemplates",
+            "/usr/lib/apt/apt-helper",
+            "/usr/lib/apt/apt.systemd.daily",
+            "/usr/lib/apt/methods/cdrom",
+            "/usr/lib/apt/methods/copy",
+            "/usr/lib/apt/methods/file",
+            "/usr/lib/apt/methods/gpgv",
+            "/usr/lib/apt/methods/http",
+            "/usr/lib/apt/methods/mirror",
+            "/usr/lib/apt/methods/rred",
+            "/usr/lib/apt/methods/sqv",
+            "/usr/lib/apt/methods/store",
+            "/usr/lib/apt/solvers/dump",
+            "/usr/lib/dpkg/methods/apt/desc.apt",
+            "/usr/lib/dpkg/methods/apt/install",
+            "/usr/lib/dpkg/methods/apt/names",
+            "/usr/lib/dpkg/methods/apt/setup",
+            "/usr/lib/dpkg/methods/apt/update",
+            "/usr/lib/systemd/system/apt-daily-upgrade.service",
+            "/usr/lib/systemd/system/apt-daily-upgrade.timer",
+            "/usr/lib/systemd/system/apt-daily.service",
+            "/usr/lib/systemd/system/apt-daily.timer",
+            "/usr/lib/x86_64-linux-gnu/libapt-private.so.0.0.0",
+            "/usr/share/apt/default-sequoia.config",
+            "/usr/share/bash-completion/completions/apt",
+            "/usr/share/bug/apt/script",
+            "/usr/share/doc/apt/NEWS.Debian.gz",
+            "/usr/share/doc/apt/README.md.gz",
+            "/usr/share/doc/apt/changelog.gz",
+            "/usr/share/doc/apt/copyright",
+            "/usr/share/doc/apt/examples/apt.conf",
+            "/usr/share/doc/apt/examples/configure-index",
+            "/usr/share/doc/apt/examples/debian.sources",
+            "/usr/share/doc/apt/examples/preferences",
+            "/usr/share/lintian/overrides/apt",
+            "/usr/share/locale/ar/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/ast/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/bg/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/bs/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/ca/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/cs/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/cy/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/da/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/de/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/dz/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/el/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/es/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/eu/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/fi/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/fr/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/gl/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/hu/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/it/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/ja/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/km/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/ko/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/ku/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/lt/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/mr/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/nb/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/ne/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/nl/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/nn/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/pl/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/pt/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/pt_BR/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/ro/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/ru/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/sk/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/sl/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/sv/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/th/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/tl/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/tr/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/uk/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/vi/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/zh_CN/LC_MESSAGES/apt.mo",
+            "/usr/share/locale/zh_TW/LC_MESSAGES/apt.mo",
+            "/usr/share/man/de/man1/apt-transport-http.1.gz",
+            "/usr/share/man/de/man1/apt-transport-https.1.gz",
+            "/usr/share/man/de/man1/apt-transport-mirror.1.gz",
+            "/usr/share/man/de/man5/apt.conf.5.gz",
+            "/usr/share/man/de/man5/apt_auth.conf.5.gz",
+            "/usr/share/man/de/man5/apt_preferences.5.gz",
+            "/usr/share/man/de/man5/sources.list.5.gz",
+            "/usr/share/man/de/man7/apt-patterns.7.gz",
+            "/usr/share/man/de/man8/apt-cache.8.gz",
+            "/usr/share/man/de/man8/apt-cdrom.8.gz",
+            "/usr/share/man/de/man8/apt-config.8.gz",
+            "/usr/share/man/de/man8/apt-get.8.gz",
+            "/usr/share/man/de/man8/apt-mark.8.gz",
+            "/usr/share/man/de/man8/apt-secure.8.gz",
+            "/usr/share/man/de/man8/apt.8.gz",
+            "/usr/share/man/es/man5/apt_preferences.5.gz",
+            "/usr/share/man/es/man8/apt-cache.8.gz",
+            "/usr/share/man/es/man8/apt-cdrom.8.gz",
+            "/usr/share/man/es/man8/apt-config.8.gz",
+            "/usr/share/man/fr/man1/apt-transport-http.1.gz",
+            "/usr/share/man/fr/man1/apt-transport-https.1.gz",
+            "/usr/share/man/fr/man1/apt-transport-mirror.1.gz",
+            "/usr/share/man/fr/man5/apt.conf.5.gz",
+            "/usr/share/man/fr/man5/apt_auth.conf.5.gz",
+            "/usr/share/man/fr/man5/apt_preferences.5.gz",
+            "/usr/share/man/fr/man5/sources.list.5.gz",
+            "/usr/share/man/fr/man7/apt-patterns.7.gz",
+            "/usr/share/man/fr/man8/apt-cache.8.gz",
+            "/usr/share/man/fr/man8/apt-cdrom.8.gz",
+            "/usr/share/man/fr/man8/apt-config.8.gz",
+            "/usr/share/man/fr/man8/apt-get.8.gz",
+            "/usr/share/man/fr/man8/apt-mark.8.gz",
+            "/usr/share/man/fr/man8/apt-secure.8.gz",
+            "/usr/share/man/fr/man8/apt.8.gz",
+            "/usr/share/man/it/man5/apt.conf.5.gz",
+            "/usr/share/man/it/man5/apt_preferences.5.gz",
+            "/usr/share/man/it/man8/apt-cache.8.gz",
+            "/usr/share/man/it/man8/apt-cdrom.8.gz",
+            "/usr/share/man/it/man8/apt-config.8.gz",
+            "/usr/share/man/it/man8/apt-mark.8.gz",
+            "/usr/share/man/it/man8/apt.8.gz",
+            "/usr/share/man/ja/man5/apt.conf.5.gz",
+            "/usr/share/man/ja/man5/apt_preferences.5.gz",
+            "/usr/share/man/ja/man8/apt-cache.8.gz",
+            "/usr/share/man/ja/man8/apt-cdrom.8.gz",
+            "/usr/share/man/ja/man8/apt-config.8.gz",
+            "/usr/share/man/ja/man8/apt-mark.8.gz",
+            "/usr/share/man/ja/man8/apt.8.gz",
+            "/usr/share/man/man1/apt-transport-http.1.gz",
+            "/usr/share/man/man1/apt-transport-https.1.gz",
+            "/usr/share/man/man1/apt-transport-mirror.1.gz",
+            "/usr/share/man/man5/apt.conf.5.gz",
+            "/usr/share/man/man5/apt_auth.conf.5.gz",
+            "/usr/share/man/man5/apt_preferences.5.gz",
+            "/usr/share/man/man5/sources.list.5.gz",
+            "/usr/share/man/man7/apt-patterns.7.gz",
+            "/usr/share/man/man8/apt-cache.8.gz",
+            "/usr/share/man/man8/apt-cdrom.8.gz",
+            "/usr/share/man/man8/apt-config.8.gz",
+            "/usr/share/man/man8/apt-get.8.gz",
+            "/usr/share/man/man8/apt-mark.8.gz",
+            "/usr/share/man/man8/apt-secure.8.gz",
+            "/usr/share/man/man8/apt.8.gz",
+            "/usr/share/man/nl/man1/apt-transport-http.1.gz",
+            "/usr/share/man/nl/man1/apt-transport-https.1.gz",
+            "/usr/share/man/nl/man1/apt-transport-mirror.1.gz",
+            "/usr/share/man/nl/man5/apt.conf.5.gz",
+            "/usr/share/man/nl/man5/apt_auth.conf.5.gz",
+            "/usr/share/man/nl/man5/apt_preferences.5.gz",
+            "/usr/share/man/nl/man5/sources.list.5.gz",
+            "/usr/share/man/nl/man7/apt-patterns.7.gz",
+            "/usr/share/man/nl/man8/apt-cache.8.gz",
+            "/usr/share/man/nl/man8/apt-cdrom.8.gz",
+            "/usr/share/man/nl/man8/apt-config.8.gz",
+            "/usr/share/man/nl/man8/apt-get.8.gz",
+            "/usr/share/man/nl/man8/apt-mark.8.gz",
+            "/usr/share/man/nl/man8/apt-secure.8.gz",
+            "/usr/share/man/nl/man8/apt.8.gz",
+            "/usr/share/man/pl/man5/apt_preferences.5.gz",
+            "/usr/share/man/pl/man8/apt-cache.8.gz",
+            "/usr/share/man/pl/man8/apt-cdrom.8.gz",
+            "/usr/share/man/pl/man8/apt-config.8.gz",
+            "/usr/share/man/pt/man1/apt-transport-http.1.gz",
+            "/usr/share/man/pt/man1/apt-transport-https.1.gz",
+            "/usr/share/man/pt/man1/apt-transport-mirror.1.gz",
+            "/usr/share/man/pt/man5/apt.conf.5.gz",
+            "/usr/share/man/pt/man5/apt_auth.conf.5.gz",
+            "/usr/share/man/pt/man5/apt_preferences.5.gz",
+            "/usr/share/man/pt/man5/sources.list.5.gz",
+            "/usr/share/man/pt/man7/apt-patterns.7.gz",
+            "/usr/share/man/pt/man8/apt-cache.8.gz",
+            "/usr/share/man/pt/man8/apt-cdrom.8.gz",
+            "/usr/share/man/pt/man8/apt-config.8.gz",
+            "/usr/share/man/pt/man8/apt-get.8.gz",
+            "/usr/share/man/pt/man8/apt-mark.8.gz",
+            "/usr/share/man/pt/man8/apt-secure.8.gz",
+            "/usr/share/man/pt/man8/apt.8.gz"
+          ],
+          "AnalyzedBy": "dpkg"
+        },
+        {
+          "ID": "base-files@13.8+deb13u8",
+          "Name": "base-files",
+          "Identifier": {
+            "PURL": "pkg:deb/debian/base-files@13.8%2Bdeb13u8?arch=amd64\u0026distro=debian-13.8",
+            "UID": "e30947e018195b46"
+          },
+          "Version": "13.8+deb13u8",
+          "Arch": "amd64",
+          "SrcName": "base-files",
+          "SrcVersion": "13.8+deb13u8",
+          "Licenses": [
+            "GPL-2.0-or-later",
+            "GPL-2.0-only",
+            "verbatim"
+          ],
+          "Maintainer": "Santiago Vila \u003csanvila@debian.org\u003e",
+          "Repository": {
+            "Class": "official"
+          },
+          "Layer": {
+            "Digest": "sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b",
+            "DiffID": "sha256:5b11032656790007429937b1b817bd11c005fbae30d9dc7733e7fadbe47c8f92"
+          },
+          "InstalledFiles": [
+            "/usr/lib/os-release",
+            "/usr/share/base-files/dot.bashrc",
+            "/usr/share/base-files/dot.profile",
+            "/usr/share/base-files/dot.profile.md5sums",
+            "/usr/share/base-files/info.dir",
+            "/usr/share/base-files/motd",
+            "/usr/share/base-files/profile",
+            "/usr/share/base-files/profile.md5sums",
+            "/usr/share/base-files/staff-group-for-usr-local",
+            "/usr/share/common-licenses/AGPL-3.0",
+            "/usr/share/common-licenses/Apache-2.0",
+            "/usr/share/common-licenses/Artistic",
+            "/usr/share/common-licenses/Artistic-2.0",
+            "/usr/share/common-licenses/BSD",
+            "/usr/share/common-licenses/BSL-1.0",
+            "/usr/share/common-licenses/CC-BY-3.0",
+            "/usr/share/common-licenses/CC-BY-4.0",
+            "/usr/share/common-licenses/CC-BY-SA-3.0",
+            "/usr/share/common-licenses/CC-BY-SA-4.0",
+            "/usr/share/common-licenses/CC0-1.0",
+            "/usr/share/common-licenses/GFDL-1.1",
+            "/usr/share/common-licenses/GFDL-1.2",
+            "/usr/share/common-licenses/GFDL-1.3",
+            "/usr/share/common-licenses/GPL-1",
+            "/usr/share/common-licenses/GPL-2",
+            "/usr/share/common-licenses/GPL-3",
+            "/usr/share/common-licenses/LGPL-2",
+            "/usr/share/common-licenses/LGPL-2.1",
+            "/usr/share/common-licenses/LGPL-3",
+            "/usr/share/common-licenses/MPL-1.1",
+            "/usr/share/common-licenses/MPL-2.0",
+            "/usr/share/common-licenses/OFL-1.1",
+            "/usr/share/doc/base-files/NEWS.Debian.gz",
+            "/usr/share/doc/base-files/README",
+            "/usr/share/doc/base-files/README.FHS",
+            "/usr/share/doc/base-files/changelog.gz",
+            "/usr/share/doc/base-files/copyright",
+            "/usr/share/lintian/overrides/base-files"
+          ],
+          "AnalyzedBy": "dpkg"
+        },
+        {
+          "ID": "ca-certificates@20250419+deb13u1",
+          "Name": "ca-certificates",
+          "Identifier": {
+            "PURL": "pkg:deb/debian/ca-certificates@20250419%2Bdeb13u1?arch=all\u0026distro=debian-13.8",
+            "UID": "59740ab8e02f13dc"
+          },
+          "Version": "20250419+deb13u1",
+          "Arch": "all",
+          "SrcName": "ca-certificates",
+          "SrcVersion": "20250419+deb13u1",
+          "Licenses": [
+            "GPL-2.0-or-later",
+            "GPL-2.0-only",
+            "MPL-2.0"
+          ],
+          "Maintainer": "Julien Cristau \u003cjcristau@debian.org\u003e",
+          "Repository": {
+            "Class": "official"
+          },
+          "DependsOn": [
+            "debconf@1.5.91",
+            "openssl@3.5.10-1~deb13u1"
+          ],
+          "Layer": {
+            "Digest": "sha256:d91fe17b82dc7f0699fdcde4ec180c7ac41f93fa8f20e8b01f1aeeaf01b4e2b4",
+            "DiffID": "sha256:234bb3630af379bffe8d17e43651ecbafc054cf5ce42e787c398c74bfe927ef3"
+          },
+          "InstalledFiles": [
+            "/usr/sbin/update-ca-certificates",
+            "/usr/share/ca-certificates/mozilla/ACCVRAIZ1.crt",
+            "/usr/share/ca-certificates/mozilla/AC_RAIZ_FNMT-RCM.crt",
+            "/usr/share/ca-certificates/mozilla/AC_RAIZ_FNMT-RCM_SERVIDORES_SEGUROS.crt",
+            "/usr/share/ca-certificates/mozilla/ANF_Secure_Server_Root_CA.crt",
+            "/usr/share/ca-certificates/mozilla/Actalis_Authentication_Root_CA.crt",
+            "/usr/share/ca-certificates/mozilla/AffirmTrust_Commercial.crt",
+            "/usr/share/ca-certificates/mozilla/AffirmTrust_Networking.crt",
+            "/usr/share/ca-certificates/mozilla/AffirmTrust_Premium.crt",
+            "/usr/share/ca-certificates/mozilla/AffirmTrust_Premium_ECC.crt",
+            "/usr/share/ca-certificates/mozilla/Amazon_Root_CA_1.crt",
+            "/usr/share/ca-certificates/mozilla/Amazon_Root_CA_2.crt",
+            "/usr/share/ca-certificates/mozilla/Amazon_Root_CA_3.crt",
+            "/usr/share/ca-certificates/mozilla/Amazon_Root_CA_4.crt",
+            "/usr/share/ca-certificates/mozilla/Atos_TrustedRoot_2011.crt",
+            "/usr/share/ca-certificates/mozilla/Atos_TrustedRoot_Root_CA_ECC_TLS_2021.crt",
+            "/usr/share/ca-certificates/mozilla/Atos_TrustedRoot_Root_CA_RSA_TLS_2021.crt",
+            "/usr/share/ca-certificates/mozilla/Autoridad_de_Certificacion_Firmaprofesional_CIF_A62634068.crt",
+            "/usr/share/ca-certificates/mozilla/BJCA_Global_Root_CA1.crt",
+            "/usr/share/ca-certificates/mozilla/BJCA_Global_Root_CA2.crt",
+            "/usr/share/ca-certificates/mozilla/Baltimore_CyberTrust_Root.crt",
+            "/usr/share/ca-certificates/mozilla/Buypass_Class_2_Root_CA.crt",
+            "/usr/share/ca-certificates/mozilla/Buypass_Class_3_Root_CA.crt",
+            "/usr/share/ca-certificates/mozilla/CA_Disig_Root_R2.crt",
+            "/usr/share/ca-certificates/mozilla/CFCA_EV_ROOT.crt",
+            "/usr/share/ca-certificates/mozilla/COMODO_Certification_Authority.crt",
+            "/usr/share/ca-certificates/mozilla/COMODO_ECC_Certification_Authority.crt",
+            "/usr/share/ca-certificates/mozilla/COMODO_RSA_Certification_Authority.crt",
+            "/usr/share/ca-certificates/mozilla/Certainly_Root_E1.crt",
+            "/usr/share/ca-certificates/mozilla/Certainly_Root_R1.crt",
+            "/usr/share/ca-certificates/mozilla/Certigna.crt",
+            "/usr/share/ca-certificates/mozilla/Certigna_Root_CA.crt",
+            "/usr/share/ca-certificates/mozilla/Certum_EC-384_CA.crt",
+            "/usr/share/ca-certificates/mozilla/Certum_Trusted_Network_CA.crt",
+            "/usr/share/ca-certificates/mozilla/Certum_Trusted_Network_CA_2.crt",
+            "/usr/share/ca-certificates/mozilla/Certum_Trusted_Root_CA.crt",
+            "/usr/share/ca-certificates/mozilla/CommScope_Public_Trust_ECC_Root-01.crt",
+            "/usr/share/ca-certificates/mozilla/CommScope_Public_Trust_ECC_Root-02.crt",
+            "/usr/share/ca-certificates/mozilla/CommScope_Public_Trust_RSA_Root-01.crt",
+            "/usr/share/ca-certificates/mozilla/CommScope_Public_Trust_RSA_Root-02.crt",
+            "/usr/share/ca-certificates/mozilla/D-TRUST_BR_Root_CA_1_2020.crt",
+            "/usr/share/ca-certificates/mozilla/D-TRUST_BR_Root_CA_2_2023.crt",
+            "/usr/share/ca-certificates/mozilla/D-TRUST_EV_Root_CA_1_2020.crt",
+            "/usr/share/ca-certificates/mozilla/D-TRUST_EV_Root_CA_2_2023.crt",
+            "/usr/share/ca-certificates/mozilla/D-TRUST_Root_Class_3_CA_2_2009.crt",
+            "/usr/share/ca-certificates/mozilla/D-TRUST_Root_Class_3_CA_2_EV_2009.crt",
+            "/usr/share/ca-certificates/mozilla/DigiCert_Assured_ID_Root_CA.crt",
+            "/usr/share/ca-certificates/mozilla/DigiCert_Assured_ID_Root_G2.crt",
+            "/usr/share/ca-certificates/mozilla/DigiCert_Assured_ID_Root_G3.crt",
+            "/usr/share/ca-certificates/mozilla/DigiCert_Global_Root_CA.crt",
+            "/usr/share/ca-certificates/mozilla/DigiCert_Global_Root_G2.crt",
+            "/usr/share/ca-certificates/mozilla/DigiCert_Global_Root_G3.crt",
+            "/usr/share/ca-certificates/mozilla/DigiCert_High_Assurance_EV_Root_CA.crt",
+            "/usr/share/ca-certificates/mozilla/DigiCert_TLS_ECC_P384_Root_G5.crt",
+            "/usr/share/ca-certificates/mozilla/DigiCert_TLS_RSA4096_Root_G5.crt",
+            "/usr/share/ca-certificates/mozilla/DigiCert_Trusted_Root_G4.crt",
+            "/usr/share/ca-certificates/mozilla/Entrust.net_Premium_2048_Secure_Server_CA.crt",
+            "/usr/share/ca-certificates/mozilla/Entrust_Root_Certification_Authority.crt",
+            "/usr/share/ca-certificates/mozilla/Entrust_Root_Certification_Authority_-_EC1.crt",
+            "/usr/share/ca-certificates/mozilla/Entrust_Root_Certification_Authority_-_G2.crt",
+            "/usr/share/ca-certificates/mozilla/FIRMAPROFESIONAL_CA_ROOT-A_WEB.crt",
+            "/usr/share/ca-certificates/mozilla/GDCA_TrustAUTH_R5_ROOT.crt",
+            "/usr/share/ca-certificates/mozilla/GLOBALTRUST_2020.crt",
+            "/usr/share/ca-certificates/mozilla/GTS_Root_R1.crt",
+            "/usr/share/ca-certificates/mozilla/GTS_Root_R2.crt",
+            "/usr/share/ca-certificates/mozilla/GTS_Root_R3.crt",
+            "/usr/share/ca-certificates/mozilla/GTS_Root_R4.crt",
+            "/usr/share/ca-certificates/mozilla/GlobalSign_ECC_Root_CA_-_R4.crt",
+            "/usr/share/ca-certificates/mozilla/GlobalSign_ECC_Root_CA_-_R5.crt",
+            "/usr/share/ca-certificates/mozilla/GlobalSign_Root_CA.crt",
+            "/usr/share/ca-certificates/mozilla/GlobalSign_Root_CA_-_R3.crt",
+            "/usr/share/ca-certificates/mozilla/GlobalSign_Root_CA_-_R6.crt",
+            "/usr/share/ca-certificates/mozilla/GlobalSign_Root_E46.crt",
+            "/usr/share/ca-certificates/mozilla/GlobalSign_Root_R46.crt",
+            "/usr/share/ca-certificates/mozilla/Go_Daddy_Class_2_CA.crt",
+            "/usr/share/ca-certificates/mozilla/Go_Daddy_Root_Certificate_Authority_-_G2.crt",
+            "/usr/share/ca-certificates/mozilla/HARICA_TLS_ECC_Root_CA_2021.crt",
+            "/usr/share/ca-certificates/mozilla/HARICA_TLS_RSA_Root_CA_2021.crt",
+            "/usr/share/ca-certificates/mozilla/Hellenic_Academic_and_Research_Institutions_ECC_RootCA_2015.crt",
+            "/usr/share/ca-certificates/mozilla/Hellenic_Academic_and_Research_Institutions_RootCA_2015.crt",
+            "/usr/share/ca-certificates/mozilla/HiPKI_Root_CA_-_G1.crt",
+            "/usr/share/ca-certificates/mozilla/Hongkong_Post_Root_CA_3.crt",
+            "/usr/share/ca-certificates/mozilla/ISRG_Root_X1.crt",
+            "/usr/share/ca-certificates/mozilla/ISRG_Root_X2.crt",
+            "/usr/share/ca-certificates/mozilla/IdenTrust_Commercial_Root_CA_1.crt",
+            "/usr/share/ca-certificates/mozilla/IdenTrust_Public_Sector_Root_CA_1.crt",
+            "/usr/share/ca-certificates/mozilla/Izenpe.com.crt",
+            "/usr/share/ca-certificates/mozilla/Microsec_e-Szigno_Root_CA_2009.crt",
+            "/usr/share/ca-certificates/mozilla/Microsoft_ECC_Root_Certificate_Authority_2017.crt",
+            "/usr/share/ca-certificates/mozilla/Microsoft_RSA_Root_Certificate_Authority_2017.crt",
+            "/usr/share/ca-certificates/mozilla/NAVER_Global_Root_Certification_Authority.crt",
+            "/usr/share/ca-certificates/mozilla/NetLock_Arany_=Class_Gold=_Főtanúsítvány.crt",
+            "/usr/share/ca-certificates/mozilla/OISTE_WISeKey_Global_Root_GB_CA.crt",
+            "/usr/share/ca-certificates/mozilla/OISTE_WISeKey_Global_Root_GC_CA.crt",
+            "/usr/share/ca-certificates/mozilla/QuoVadis_Root_CA_1_G3.crt",
+            "/usr/share/ca-certificates/mozilla/QuoVadis_Root_CA_2.crt",
+            "/usr/share/ca-certificates/mozilla/QuoVadis_Root_CA_2_G3.crt",
+            "/usr/share/ca-certificates/mozilla/QuoVadis_Root_CA_3.crt",
+            "/usr/share/ca-certificates/mozilla/QuoVadis_Root_CA_3_G3.crt",
+            "/usr/share/ca-certificates/mozilla/SSL.com_EV_Root_Certification_Authority_ECC.crt",
+            "/usr/share/ca-certificates/mozilla/SSL.com_EV_Root_Certification_Authority_RSA_R2.crt",
+            "/usr/share/ca-certificates/mozilla/SSL.com_Root_Certification_Authority_ECC.crt",
+            "/usr/share/ca-certificates/mozilla/SSL.com_Root_Certification_Authority_RSA.crt",
+            "/usr/share/ca-certificates/mozilla/SSL.com_TLS_ECC_Root_CA_2022.crt",
+            "/usr/share/ca-certificates/mozilla/SSL.com_TLS_RSA_Root_CA_2022.crt",
+            "/usr/share/ca-certificates/mozilla/SZAFIR_ROOT_CA2.crt",
+            "/usr/share/ca-certificates/mozilla/Sectigo_Public_Server_Authentication_Root_E46.crt",
+            "/usr/share/ca-certificates/mozilla/Sectigo_Public_Server_Authentication_Root_R46.crt",
+            "/usr/share/ca-certificates/mozilla/SecureSign_Root_CA12.crt",
+            "/usr/share/ca-certificates/mozilla/SecureSign_Root_CA14.crt",
+            "/usr/share/ca-certificates/mozilla/SecureSign_Root_CA15.crt",
+            "/usr/share/ca-certificates/mozilla/SecureTrust_CA.crt",
+            "/usr/share/ca-certificates/mozilla/Secure_Global_CA.crt",
+            "/usr/share/ca-certificates/mozilla/Security_Communication_ECC_RootCA1.crt",
+            "/usr/share/ca-certificates/mozilla/Security_Communication_RootCA2.crt",
+            "/usr/share/ca-certificates/mozilla/Starfield_Class_2_CA.crt",
+            "/usr/share/ca-certificates/mozilla/Starfield_Root_Certificate_Authority_-_G2.crt",
+            "/usr/share/ca-certificates/mozilla/Starfield_Services_Root_Certificate_Authority_-_G2.crt",
+            "/usr/share/ca-certificates/mozilla/SwissSign_Gold_CA_-_G2.crt",
+            "/usr/share/ca-certificates/mozilla/T-TeleSec_GlobalRoot_Class_2.crt",
+            "/usr/share/ca-certificates/mozilla/T-TeleSec_GlobalRoot_Class_3.crt",
+            "/usr/share/ca-certificates/mozilla/TUBITAK_Kamu_SM_SSL_Kok_Sertifikasi_-_Surum_1.crt",
+            "/usr/share/ca-certificates/mozilla/TWCA_CYBER_Root_CA.crt",
+            "/usr/share/ca-certificates/mozilla/TWCA_Global_Root_CA.crt",
+            "/usr/share/ca-certificates/mozilla/TWCA_Root_Certification_Authority.crt",
+            "/usr/share/ca-certificates/mozilla/Telekom_Security_TLS_ECC_Root_2020.crt",
+            "/usr/share/ca-certificates/mozilla/Telekom_Security_TLS_RSA_Root_2023.crt",
+            "/usr/share/ca-certificates/mozilla/TeliaSonera_Root_CA_v1.crt",
+            "/usr/share/ca-certificates/mozilla/Telia_Root_CA_v2.crt",
+            "/usr/share/ca-certificates/mozilla/TrustAsia_Global_Root_CA_G3.crt",
+            "/usr/share/ca-certificates/mozilla/TrustAsia_Global_Root_CA_G4.crt",
+            "/usr/share/ca-certificates/mozilla/Trustwave_Global_Certification_Authority.crt",
+            "/usr/share/ca-certificates/mozilla/Trustwave_Global_ECC_P256_Certification_Authority.crt",
+            "/usr/share/ca-certificates/mozilla/Trustwave_Global_ECC_P384_Certification_Authority.crt",
+            "/usr/share/ca-certificates/mozilla/TunTrust_Root_CA.crt",
+            "/usr/share/ca-certificates/mozilla/UCA_Extended_Validation_Root.crt",
+            "/usr/share/ca-certificates/mozilla/UCA_Global_G2_Root.crt",
+            "/usr/share/ca-certificates/mozilla/USERTrust_ECC_Certification_Authority.crt",
+            "/usr/share/ca-certificates/mozilla/USERTrust_RSA_Certification_Authority.crt",
+            "/usr/share/ca-certificates/mozilla/XRamp_Global_CA_Root.crt",
+            "/usr/share/ca-certificates/mozilla/certSIGN_ROOT_CA.crt",
+            "/usr/share/ca-certificates/mozilla/certSIGN_Root_CA_G2.crt",
+            "/usr/share/ca-certificates/mozilla/e-Szigno_Root_CA_2017.crt",
+            "/usr/share/ca-certificates/mozilla/ePKI_Root_Certification_Authority.crt",
+            "/usr/share/ca-certificates/mozilla/emSign_ECC_Root_CA_-_C3.crt",
+            "/usr/share/ca-certificates/mozilla/emSign_Root_CA_-_C1.crt",
+            "/usr/share/ca-certificates/mozilla/emSign_Root_CA_-_G1.crt",
+            "/usr/share/ca-certificates/mozilla/vTrus_ECC_Root_CA.crt",
+            "/usr/share/ca-certificates/mozilla/vTrus_Root_CA.crt",
+            "/usr/share/doc/ca-certificates/README.Debian",
+            "/usr/share/doc/ca-certificates/changelog.gz",
+            "/usr/share/doc/ca-certificates/copyright",
+            "/usr/share/doc/ca-certificates/examples/ca-certificates-local/Makefile",
+            "/usr/share/doc/ca-certificates/examples/ca-certificates-local/README",
+            "/usr/share/doc/ca-certificates/examples/ca-certificates-local/debian/ca-certificates-local.triggers",
+            "/usr/share/doc/ca-certificates/examples/ca-certificates-local/debian/changelog",
+            "/usr/share/doc/ca-certificates/examples/ca-certificates-local/debian/compat",
+            "/usr/share/doc/ca-certificates/examples/ca-certificates-local/debian/control",
+            "/usr/share/doc/ca-certificates/examples/ca-certificates-local/debian/copyright",
+            "/usr/share/doc/ca-certificates/examples/ca-certificates-local/debian/postrm",
+            "/usr/share/doc/ca-certificates/examples/ca-certificates-local/debian/rules",
+            "/usr/share/doc/ca-certificates/examples/ca-certificates-local/debian/source/format",
+            "/usr/share/doc/ca-certificates/examples/ca-certificates-local/local/Local_Root_CA.crt",
+            "/usr/share/doc/ca-certificates/examples/ca-certificates-local/local/Makefile",
+            "/usr/share/man/man8/update-ca-certificates.8.gz"
+          ],
+          "AnalyzedBy": "dpkg"
+        },
+        {
+          "ID": "libavif16@1.2.1-1.2",
+          "Name": "libavif16",
+          "Identifier": {
+            "PURL": "pkg:deb/debian/libavif16@1.2.1-1.2?arch=amd64\u0026distro=debian-13.8",
+            "UID": "5979313e34000787"
+          },
+          "Version": "1.2.1",
+          "Release": "1.2",
+          "Arch": "amd64",
+          "SrcName": "libavif",
+          "SrcVersion": "1.2.1",
+          "SrcRelease": "1.2",
+          "Licenses": [
+            "BSD-2-Clause",
+            "CC0-1.0",
+            "BSD-3-Clause",
+            "MIT",
+            "Apache-2.0",
+            "custom-1"
+          ],
+          "Maintainer": "Debian Multimedia Maintainers \u003cdebian-multimedia@lists.debian.org\u003e",
+          "Repository": {
+            "Class": "official"
+          },
+          "DependsOn": [
+            "libaom3@3.12.1-1+deb13u1",
+            "libc6@2.41-12+deb13u6",
+            "libdav1d7@1.5.1-1",
+            "libgav1-1@0.19.0-3+b1",
+            "librav1e0.7@0.7.1-9+b2",
+            "libsvtav1enc2@2.3.0+dfsg-1",
+            "libyuv0@0.0.1904.20250204-1"
+          ],
+          "Layer": {
+            "Digest": "sha256:d91fe17b82dc7f0699fdcde4ec180c7ac41f93fa8f20e8b01f1aeeaf01b4e2b4",
+            "DiffID": "sha256:234bb3630af379bffe8d17e43651ecbafc054cf5ce42e787c398c74bfe927ef3"
+          },
+          "InstalledFiles": [
+            "/usr/lib/x86_64-linux-gnu/libavif.so.16.2.1",
+            "/usr/share/doc/libavif16/LICENSE.gz",
+            "/usr/share/doc/libavif16/changelog.Debian.gz",
+            "/usr/share/doc/libavif16/changelog.gz",
+            "/usr/share/doc/libavif16/copyright"
+          ],
+          "AnalyzedBy": "dpkg"
+        },
+        {
+          "ID": "libcom-err2@1.47.2-3+b12",
+          "Name": "libcom-err2",
+          "Identifier": {
+            "PURL": "pkg:deb/debian/libcom-err2@1.47.2-3%2Bb12?arch=amd64\u0026distro=debian-13.8",
+            "UID": "316bda117659be50"
+          },
+          "Version": "1.47.2",
+          "Release": "3+b12",
+          "Arch": "amd64",
+          "SrcName": "e2fsprogs",
+          "SrcVersion": "1.47.2",
+          "SrcRelease": "3",
+          "Licenses": [
+            "GPL-2.0-only",
+            "GPL-2.0-or-later",
+            "0BSD",
+            "MIT",
+            "BSD-3-Clause-Variant",
+            "BSD-3-Clause",
+            "BSD-4-Clause-CMU",
+            "LGPL-2.0-only",
+            "Apache-2.0",
+            "ISC",
+            "MIT-US-export",
+            "Kazlib",
+            "Latex2e",
+            "GPL-2+ with Texinfo exception"
+          ],
+          "Maintainer": "Theodore Y. Ts'o \u003ctytso@mit.edu\u003e",
+          "Repository": {
+            "Class": "official"
+          },
+          "DependsOn": [
+            "libc6@2.41-12+deb13u6"
+          ],
+          "Layer": {
+            "Digest": "sha256:d91fe17b82dc7f0699fdcde4ec180c7ac41f93fa8f20e8b01f1aeeaf01b4e2b4",
+            "DiffID": "sha256:234bb3630af379bffe8d17e43651ecbafc054cf5ce42e787c398c74bfe927ef3"
+          },
+          "InstalledFiles": [
+            "/usr/lib/x86_64-linux-gnu/libcom_err.so.2.1",
+            "/usr/share/doc/libcom-err2/changelog.Debian.amd64.gz",
+            "/usr/share/doc/libcom-err2/changelog.Debian.gz",
+            "/usr/share/doc/libcom-err2/copyright"
+          ],
+          "AnalyzedBy": "dpkg"
+        },
+        {
+          "ID": "libffi8@3.4.8-2",
+          "Name": "libffi8",
+          "Identifier": {
+            "PURL": "pkg:deb/debian/libffi8@3.4.8-2?arch=amd64\u0026distro=debian-13.8",
+            "UID": "3d57fd9eddeca71f"
+          },
+          "Version": "3.4.8",
+          "Release": "2",
+          "Arch": "amd64",
+          "SrcName": "libffi",
+          "SrcVersion": "3.4.8",
+          "SrcRelease": "2",
+          "Licenses": [
+            "MIT",
+            "X11",
+            "GPL-2.0-or-later",
+            "GPL-3.0-or-later",
+            "MPL-1.1",
+            "LGPL-2.1-or-later",
+            "public-domain"
+          ],
+          "Maintainer": "Debian GCC Maintainers \u003cdebian-gcc@lists.debian.org\u003e",
+          "Repository": {
+            "Class": "official"
+          },
+          "DependsOn": [
+            "libc6@2.41-12+deb13u6"
+          ],
+          "Layer": {
+            "Digest": "sha256:d91fe17b82dc7f0699fdcde4ec180c7ac41f93fa8f20e8b01f1aeeaf01b4e2b4",
+            "DiffID": "sha256:234bb3630af379bffe8d17e43651ecbafc054cf5ce42e787c398c74bfe927ef3"
+          },
+          "InstalledFiles": [
+            "/usr/lib/x86_64-linux-gnu/libffi.so.8.1.4",
+            "/usr/share/doc/libffi8/changelog.Debian.gz",
+            "/usr/share/doc/libffi8/copyright"
+          ],
+          "AnalyzedBy": "dpkg"
+        }
+      ],
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2011-3374",
+          "PkgID": "apt@3.0.4",
+          "PkgName": "apt",
+          "PkgIdentifier": {
+            "PURL": "pkg:deb/debian/apt@3.0.4?arch=amd64\u0026distro=debian-13.8",
+            "UID": "8d2fb20f1ec9a672"
+          },
+          "InstalledVersion": "3.0.4",
+          "Status": "affected",
+          "Layer": {
+            "Digest": "sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b",
+            "DiffID": "sha256:5b11032656790007429937b1b817bd11c005fbae30d9dc7733e7fadbe47c8f92"
+          },
+          "SeveritySource": "debian",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2011-3374",
+          "DataSource": {
+            "ID": "debian",
+            "Name": "Debian Security Tracker",
+            "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+          },
+          "Fingerprint": "sha256:ef745033828b70c4661a175b733a1775b11b19bee705d5f6f919278978c64759",
+          "Title": "It was found that apt-key in apt, all versions, do not correctly valid ...",
+          "Description": "It was found that apt-key in apt, all versions, do not correctly validate gpg keys with the master keyring, leading to a potential man-in-the-middle attack.",
+          "Severity": "LOW",
+          "CweIDs": [
+            "CWE-347"
+          ],
+          "VendorSeverity": {
+            "debian": 1,
+            "nvd": 1
+          },
+          "CVSS": {
+            "nvd": {
+              "V2Vector": "AV:N/AC:M/Au:N/C:N/I:P/A:N",
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+              "V2Score": 4.3,
+              "V3Score": 3.7
+            }
+          },
+          "References": [
+            "https://access.redhat.com/security/cve/cve-2011-3374",
+            "https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=642480",
+            "https://people.canonical.com/~ubuntu-security/cve/2011/CVE-2011-3374.html",
+            "https://seclists.org/fulldisclosure/2011/Sep/221",
+            "https://security-tracker.debian.org/tracker/CVE-2011-3374",
+            "https://snyk.io/vuln/SNYK-LINUX-APT-116518",
+            "https://ubuntu.com/security/CVE-2011-3374"
+          ],
+          "PublishedDate": "2019-11-26T00:15:11.03Z",
+          "LastModifiedDate": "2024-11-21T01:30:22.61Z"
+        }
+      ]
+    },
+    {
+      "Target": "OS Packages",
+      "Class": "license",
+      "Licenses": [
+        {
+          "Severity": "HIGH",
+          "Category": "restricted",
+          "PkgName": "apt",
+          "FilePath": "",
+          "Name": "GPL-2.0-or-later",
+          "Text": "",
+          "Confidence": 1,
+          "Link": ""
+        },
+        {
+          "Severity": "UNKNOWN",
+          "Category": "unknown",
+          "PkgName": "apt",
+          "FilePath": "",
+          "Name": "curl",
+          "Text": "",
+          "Confidence": 1,
+          "Link": ""
+        },
+        {
+          "Severity": "LOW",
+          "Category": "notice",
+          "PkgName": "apt",
+          "FilePath": "",
+          "Name": "BSD-3-Clause",
+          "Text": "",
+          "Confidence": 1,
+          "Link": ""
+        },
+        {
+          "Severity": "LOW",
+          "Category": "notice",
+          "PkgName": "apt",
+          "FilePath": "",
+          "Name": "MIT",
+          "Text": "",
+          "Confidence": 1,
+          "Link": ""
+        },
+        {
+          "Severity": "HIGH",
+          "Category": "restricted",
+          "PkgName": "apt",
+          "FilePath": "",
+          "Name": "GPL-2.0-only",
+          "Text": "",
+          "Confidence": 1,
+          "Link": ""
+        },
+        {
+          "Severity": "UNKNOWN",
+          "Category": "unknown",
+          "PkgName": "base-files",
+          "FilePath": "",
+          "Name": "verbatim",
+          "Text": "",
+          "Confidence": 1,
+          "Link": ""
+        },
+        {
+          "Severity": "MEDIUM",
+          "Category": "reciprocal",
+          "PkgName": "ca-certificates",
+          "FilePath": "",
+          "Name": "MPL-2.0",
+          "Text": "",
+          "Confidence": 1,
+          "Link": ""
+        },
+        {
+          "Severity": "LOW",
+          "Category": "unencumbered",
+          "PkgName": "libavif16",
+          "FilePath": "",
+          "Name": "CC0-1.0",
+          "Text": "",
+          "Confidence": 1,
+          "Link": ""
+        },
+        {
+          "Severity": "LOW",
+          "Category": "unencumbered",
+          "PkgName": "libcom-err2",
+          "FilePath": "",
+          "Name": "0BSD",
+          "Text": "",
+          "Confidence": 1,
+          "Link": ""
+        },
+        {
+          "Severity": "MEDIUM",
+          "Category": "reciprocal",
+          "PkgName": "libffi8",
+          "FilePath": "",
+          "Name": "MPL-1.1",
+          "Text": "",
+          "Confidence": 1,
+          "Link": ""
+        }
+      ]
+    }
+  ]
+}
